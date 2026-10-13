@@ -115,11 +115,17 @@ export const photoSlots: PhotoSlot[] = [
     label: 'Project gallery — photo 3',
     group: 'Projects',
     shape: 'Landscape',
-    usedOn: ['Project pages: gallery', 'Insights: slab pour note'],
+    usedOn: ['Project pages: gallery', 'Insights: slab pour note', 'Services: Geotechnical investigation & load testing'],
   },
 
   // Other pages
-  { key: 'hardhat', label: 'Careers — main photo', group: 'Other pages', shape: 'Landscape', usedOn: ['Careers: top of the page'] },
+  {
+    key: 'hardhat',
+    label: 'Careers — main photo',
+    group: 'Other pages',
+    shape: 'Landscape',
+    usedOn: ['Careers: top of the page', 'Services: Topographical & as-built survey'],
+  },
 ]
 
 export const photoGroups: PhotoGroup[] = ['Home page', 'Services', 'Projects', 'Other pages']

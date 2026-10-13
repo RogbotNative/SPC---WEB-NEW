@@ -93,8 +93,53 @@ function ServiceCard({ service, style }: { service: Service; style?: CSSProperti
             </li>
           ))}
         </ul>
+        {service.detail && <FullScope service={service} />}
       </div>
     </article>
+  )
+}
+
+/**
+ * "Full scope" panel under a service's scope lines, for the detail three lines can't carry.
+ * Closed by default so cards keep an even rhythm; the list stays in the markup either way,
+ * so it is found by search engines and by in-page search.
+ */
+function FullScope({ service }: { service: Service }) {
+  const [open, setOpen] = useState(false)
+  const base = useId()
+  const panelId = `${base}-scope`
+  const detail = service.detail
+  if (!detail) return null
+
+  return (
+    <div className={cx(s.scope, open && s.scopeOpen)}>
+      <button
+        type="button"
+        className={s.scopeButton}
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <span className={s.scopeLabel}>Full scope</span>
+        <span className={s.scopeCount} aria-hidden="true">
+          {pad(detail.points.length)}
+        </span>
+        <span className={s.scopeIcon} aria-hidden="true">
+          <Plus size={14} className={s.scopePlus} />
+          <Minus size={14} className={s.scopeMinus} />
+        </span>
+      </button>
+      <div id={panelId} role="region" aria-label={`${service.title} — full scope`} className={s.scopePanel}>
+        <div className={s.scopePanelInner}>
+          {detail.intro && <p className={s.scopeIntro}>{detail.intro}</p>}
+          <ul className={s.scopeList}>
+            {detail.points.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -151,7 +196,7 @@ export default function Services() {
     <>
       <Seo
         title="Services"
-        description="Audit, construction and design services from one consultancy — structural audits and certification, non-destructive tests, public health and HVAC engineering, fire and life safety, electrical, gas and utility systems, and BIM modeling."
+        description="Audit, construction and design services from one consultancy — structural audits and certification, non-destructive tests, geotechnical investigation and load testing, topographical and as-built surveys, public health and HVAC engineering, fire and life safety, electrical, gas and utility systems, and BIM modeling."
         path="/services"
       />
 

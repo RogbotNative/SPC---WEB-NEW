@@ -318,6 +318,165 @@
   color: var(--steel-300);
 }
 
+/* ---- "Full scope" panel under a service's scope lines ---- */
+.scopeButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 0 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+
+.scopeCount {
+  color: var(--slate);
+}
+
+.scopeLabel {
+  transition: color 0.3s ease;
+}
+
+.scopeButton:hover .scopeLabel {
+  color: var(--navy);
+}
+
+.scopeIcon {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  margin-left: auto;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  color: var(--steel);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.scopeIcon svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: -7px 0 0 -7px;
+  transition:
+    transform 0.4s var(--ease-out),
+    opacity 0.25s ease;
+}
+
+.scopeMinus {
+  opacity: 0;
+  transform: rotate(-90deg);
+}
+
+.scopeButton:hover .scopeIcon {
+  border-color: var(--steel);
+}
+
+.scopeOpen .scopeIcon {
+  background: var(--steel);
+  border-color: var(--steel);
+  color: var(--white);
+}
+
+.scopeOpen .scopePlus {
+  opacity: 0;
+  transform: rotate(90deg);
+}
+
+.scopeOpen .scopeMinus {
+  opacity: 1;
+  transform: none;
+}
+
+/* Same 0fr → 1fr height animation as the FAQ; visibility keeps closed text out of the tab order. */
+.scopePanel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.45s var(--ease-out),
+    visibility 0s linear 0.45s;
+}
+
+.scopeOpen .scopePanel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows 0.45s var(--ease-out),
+    visibility 0s linear 0s;
+}
+
+.scopePanelInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.scopeIntro {
+  padding-top: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--slate);
+  text-wrap: pretty;
+}
+
+.scopeList {
+  padding-top: 12px;
+}
+
+.scopeList li {
+  position: relative;
+  padding: 0 0 10px 18px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.scopeList li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 1px;
+  background: var(--steel);
+}
+
+:global(.bg-grid-dark) .scopeList li {
+  color: var(--white);
+}
+
+:global(.bg-grid-dark) .scopeIntro,
+:global(.bg-grid-dark) .scopeCount {
+  color: var(--on-dark);
+}
+
+:global(.bg-grid-dark) .scopeIcon {
+  border-color: var(--on-dark-line);
+}
+
+:global(.bg-grid-dark) .scopeButton:hover .scopeLabel {
+  color: var(--white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scopePanel,
+  .scopeOpen .scopePanel,
+  .scopeIcon,
+  .scopeIcon svg {
+    transition: none;
+  }
+}
+
 /* ================= 04 Engagement ================= */
 .engHead {
   display: flex;

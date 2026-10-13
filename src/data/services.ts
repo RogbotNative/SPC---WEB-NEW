@@ -21,6 +21,15 @@ export interface Service {
   summary: string
   /** Three scope lines shown under the summary. */
   items: string[]
+  /**
+   * Fuller scope, shown in a "Full scope" panel the reader opens under the scope lines.
+   * Use it where the three scope lines can't carry the detail — a list of named tests, say.
+   */
+  detail?: {
+    /** Line introducing the list, e.g. "Due diligence for structural stability includes:". */
+    intro?: string
+    points: string[]
+  }
   image: string
   imageAlt: string
   /** CSS object-position for the photo crop, e.g. "center 30%". */
@@ -54,11 +63,11 @@ export const serviceCategories: ServiceCategory[] = [
     code: 'A-100',
     title: 'Audit',
     summary:
-      'Structural audits, stability certificates and non-destructive tests — an independent check on how an existing building is really performing.',
-    scope: 'Structural audit · Certification · NDT',
+      'Structural audits, stability certificates, non-destructive tests, soil investigation and measured surveys — an independent check on how a building and the ground under it are really performing.',
+    scope: 'Structural audit · NDT · Geotechnical · Survey',
     heading: ['Tested on site.', 'Certified on paper.'],
     intro:
-      'Independent structural audits of existing buildings, backed by non-destructive tests on site — so decisions on repair, strengthening and certification rest on evidence, not guesswork.',
+      'Independent structural audits of existing buildings, backed by non-destructive tests, geotechnical investigation and measured surveys on site — so decisions on repair, strengthening and certification rest on evidence, not guesswork.',
     cta: 'Request an audit',
     linkLabel: 'Explore audit',
     image: img.siteEngineers,
@@ -76,6 +85,18 @@ export const serviceCategories: ServiceCategory[] = [
           'Structural stability certificate',
           'Repair & strengthening recommendations',
         ],
+        detail: {
+          intro: 'An audit draws on the testing capability of the whole audit division:',
+          points: [
+            'Study of the existing structural system and the loading it carries today',
+            'Non-destructive testing (NDT) of RC and steel structures',
+            'Semi-destructive testing (SD) where deeper verification is needed',
+            'Concrete core samples extracted to assess in-situ compressive strength and density',
+            'Geotechnical investigation where the foundations or the ground are in question',
+            'Restoration, rehabilitation and strengthening schemes where the assessment finds a deficiency',
+            'Structural stability certification on completion',
+          ],
+        },
         image: img.apartments,
         imageAlt: 'Facade of an occupied concrete apartment block',
         objectPosition: 'center 35%',
@@ -88,9 +109,56 @@ export const serviceCategories: ServiceCategory[] = [
         summary:
           'On-site tests that gauge the strength and quality of concrete and locate its reinforcement — without cutting into or damaging the structure.',
         items: ['Rebound hammer test', 'Cover meter test', 'Ultrasonic pulse velocity test'],
+        detail: {
+          intro: 'Due diligence for structural stability includes:',
+          points: [
+            'Study of the structural system of the existing building and its present loading condition',
+            'Extraction of concrete core samples from identified RC members, to assess the compressive strength and density of in-situ concrete',
+            'Ultrasonic Pulse Velocity Test (UPVT) on typical RC columns and beams, to assess the quality of in-situ concrete',
+            'Rebound Hammer Test (RHT) on typical RC slabs, to assess the surface hardness and strength of the concrete near the surface',
+            'Cover Meter Study (CMT) on typical RC members, to map the peripheral reinforcement and the cover provided',
+            'Half-Cell Potential Test, to evaluate the corrosion potential of reinforcement in slabs, beams and columns',
+            'Carbonation test on RC members, to assess the depth of carbonation in the cover concrete',
+            'Ultrasonic thickness gauge test on structural steel members, to assess their remaining thickness',
+            'Dye Penetration Test (DPT) on welded joints, to assess the quality of the weld',
+            'Restoration, rehabilitation and strengthening measures where the assessment finds a deficiency',
+          ],
+        },
         image: img.concreteFrame,
         imageAlt: 'Bare concrete columns and slabs of a building frame',
         objectPosition: 'center 40%',
+      },
+      {
+        id: 'geotechnical-investigation',
+        code: 'A-130',
+        title: 'Geotechnical investigation & load testing',
+        shortTitle: 'Geotechnical investigation',
+        summary:
+          'Soil investigation and in-situ load tests that establish what the ground beneath a site can carry, and what foundation it will take.',
+        items: ['Soil test & foundation recommendation', 'Plate load test', 'Pile load test'],
+        detail: {
+          intro: 'Boring is by manual auger or by rig, depending on the depth and the ground:',
+          points: [
+            'Soil investigation reported with a foundation recommendation',
+            'Boreholes by manual auger where depths are shallow',
+            'Boring by calyx rig where greater depth is needed',
+            'Plate load test, to establish the safe bearing capacity of the ground',
+            'Pile load test, to verify a pile against its design load',
+          ],
+        },
+        image: img.aerialRebar,
+        imageAlt: 'Foundation reinforcement seen from above before a pour',
+      },
+      {
+        id: 'topographical-survey',
+        code: 'A-140',
+        title: 'Topographical & as-built survey',
+        shortTitle: 'Topographical & as-built survey',
+        summary:
+          'Measured surveys of the site and of the building as it actually stands — the base drawing every other discipline works from.',
+        items: ['Topographical land survey', 'As-built survey of the building', 'Existing-condition drawings'],
+        image: img.hardhat,
+        imageAlt: 'Engineer in a hard hat recording measurements on site',
       },
     ],
   },
@@ -200,6 +268,15 @@ export const serviceCategories: ServiceCategory[] = [
         summary:
           'Our in-house design team — taking projects from concept to construction drawings, with every discipline coordinated in one place.',
         items: ['Concept & scheme design', 'Multi-disciplinary coordination', 'Construction drawing sets'],
+        detail: {
+          intro:
+            'Structural and MEP design for residential, commercial, industrial and institutional projects, which also covers:',
+          points: [
+            'Recording and documenting the MEP systems of an existing building',
+            'Geotechnical investigation to inform foundation and structural decisions',
+            'Pile load and plate load testing in support of the design',
+          ],
+        },
         image: img.modernBuilding,
         imageAlt: 'Contemporary building with an angular glass facade',
       },
