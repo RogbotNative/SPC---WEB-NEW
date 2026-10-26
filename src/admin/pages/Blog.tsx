@@ -21,7 +21,7 @@ export default function Blog() {
   return (
     <div className={s.page}>
       <PageHeader
-        num="04"
+        num="07"
         label="Blog"
         title="Blog posts"
         intro="Posts appear on the Insights page. Save as a draft while you write; nothing is public until you click “Publish”."

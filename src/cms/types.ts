@@ -2,6 +2,7 @@
  * Content managed from the admin panel (/admin). Shared by the website, the admin panel
  * and the server functions in /api — keep this file free of runtime imports.
  */
+import type { PageId } from './pages.ts'
 
 export type PostTopic = 'structural' | 'mep' | 'site' | 'codes'
 export type PostStatus = 'draft' | 'published'
@@ -39,6 +40,12 @@ export interface Post extends PostMeta {
   html: string
 }
 
+/**
+ * Edited page content, by page (see pages.ts). A page is missing until it is first saved; the website then
+ * uses the content it launched with, in src/data/.
+ */
+export type SavedPages = Partial<Record<PageId, Record<string, unknown>>>
+
 /** The single content document stored at cms/site.json. */
 export interface SiteContent {
   version: 1
@@ -49,6 +56,7 @@ export interface SiteContent {
   testimonials: Testimonial[] | null
   /** Index of every post, drafts included. Bodies live in their own files. */
   posts: PostMeta[]
+  pages: SavedPages
 }
 
 /** What the public website receives from /api/content (no drafts, no hidden testimonials). */
@@ -56,6 +64,7 @@ export interface PublicContent {
   images: Record<string, string>
   testimonials: Testimonial[] | null
   posts: PostMeta[]
+  pages: SavedPages
 }
 
 export type ActivityType =
@@ -73,6 +82,8 @@ export type ActivityType =
   | 'post_unpublished'
   | 'post_deleted'
   | 'file_uploaded'
+  | 'page_saved'
+  | 'page_reset'
 
 export interface ActivityEntry {
   id: string

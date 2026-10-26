@@ -1,6 +1,5 @@
 import type { CSSProperties, FocusEvent } from 'react'
 import { useState } from 'react'
-import { img } from '../assets'
 import { SplitBand } from '../components/ui/SplitBand'
 import { ButtonLink } from '../components/ui/Button'
 import { FilterChips, type ChipOption } from '../components/ui/FilterChips'
@@ -8,8 +7,9 @@ import { Figure } from '../components/ui/Figure'
 import { ArrowDown } from '../components/ui/Icons'
 import { SectionLabel } from '../components/ui/SectionLabel'
 import { Seo } from '../components/ui/Seo'
+import { TitleLines } from '../components/ui/TitleLines'
 import { site } from '../config/site'
-import { hiringSteps, roleDisciplines, roles, whyJoin, type Role, type RoleDiscipline } from '../data/careers'
+import { careersPage as page, roleDisciplines, type Role, type RoleDiscipline } from '../data/careers'
 import s from './Careers.module.css'
 
 const delay = (ms: number) => ({ '--reveal-delay': `${ms}ms` }) as CSSProperties
@@ -32,6 +32,7 @@ const spokenTitle = (role: Role) => role.title.replace(/\s+—\s+/g, ', ')
 
 export default function Careers() {
   const [discipline, setDiscipline] = useState<Filter>('all')
+  const { roles, hiringSteps } = page
   const visible = discipline === 'all' ? roles : roles.filter((r) => r.discipline === discipline)
 
   return (
@@ -48,13 +49,15 @@ export default function Careers() {
           <div className={s.heroText}>
             <SectionLabel num="G" label="Careers" tone="dark" rule={false} />
             <h1 className={`h1 ${s.heroTitle}`}>
-              <span>Engineering</span>{' '}
-              <span>that gets</span>{' '}
-              <span className="accent">built.</span>
+              <TitleLines text={page.heroTitle} />
+              {page.heroAccent && (
+                <>
+                  {' '}
+                  <span className="accent">{page.heroAccent}</span>
+                </>
+              )}
             </h1>
-            <p className={`lead ${s.heroLead}`}>
-              Engineers at SPC design the structure and services — then go to site and see their drawings built.
-            </p>
+            {page.heroLead && <p className={`lead ${s.heroLead}`}>{page.heroLead}</p>}
             <div className={s.heroActions}>
               <ButtonLink to="#roles" className={s.downBtn}>
                 See open roles
@@ -66,9 +69,9 @@ export default function Careers() {
             </div>
           </div>
           <Figure
-            src={img.hardhat}
-            alt="Red hard hat resting on the ground at a construction site"
-            caption="Fig. 01 — On site, [Project name]"
+            src={page.heroImage}
+            alt={page.heroImageAlt}
+            caption={page.heroCaption || undefined}
             gridlines={3}
             bubbles={['1', '2', '3']}
             dimension
@@ -84,15 +87,12 @@ export default function Careers() {
         <div className="container stack">
           <SectionLabel num="01" label="Why SPC" />
           <div className={s.headRow}>
-            <h2 className="h2">Why engineers join us</h2>
-            <p className={s.headText}>
-              We are a consultancy that designs and supervises. The people who draw the building are also the people
-              who check it on site.
-            </p>
+            <h2 className="h2">{page.whyTitle}</h2>
+            {page.whyIntro && <p className={s.headText}>{page.whyIntro}</p>}
           </div>
           <div className={s.why}>
-            {whyJoin.map((w, i) => (
-              <article key={w.title} className={s.whyItem} data-reveal style={delay(i * 110)}>
+            {page.whyJoin.map((w, i) => (
+              <article key={i} className={s.whyItem} data-reveal style={delay(i * 110)}>
                 <span className={s.whyNum}>{pad(i + 1)}</span>
                 <h3 className={s.whyTitle}>{w.title}</h3>
                 <p className="body">{w.text}</p>
@@ -108,7 +108,7 @@ export default function Careers() {
           <SectionLabel num="02" label="Open roles" />
           <div className={s.rolesHead} onFocus={keepInView}>
             <h2 id="roles-title" className="h2">
-              Open roles
+              {page.rolesTitle}
             </h2>
             <FilterChips
               options={chipOptions}
@@ -131,17 +131,15 @@ export default function Careers() {
 
             {visible.length > 0 ? (
               <ul className={s.roleList}>
-                {visible.map((r) => (
-                  <li key={r.ref} className={s.role}>
+                {visible.map((r, i) => (
+                  <li key={`${r.ref}-${i}`} className={s.role}>
                     <span className={s.ref}>
                       <span className="visually-hidden">Reference </span>
                       {r.ref}
                     </span>
                     <div className={s.roleMain}>
                       <h3 className={s.roleTitle}>{r.title}</h3>
-                      <p className={s.roleMeta}>
-                        {r.experience} · {r.location} · {r.type}
-                      </p>
+                      <p className={s.roleMeta}>{[r.experience, r.location, r.type].filter(Boolean).join(' · ')}</p>
                     </div>
                     <span className={s.roleTagCell}>
                       <span className="visually-hidden">Discipline: </span>
@@ -161,7 +159,7 @@ export default function Careers() {
               </ul>
             ) : (
               <div className={s.empty}>
-                <p className="body">No open roles in this discipline right now — send us your CV anyway.</p>
+                <p className="body">{page.noRolesText}</p>
               </div>
             )}
           </div>
@@ -173,14 +171,12 @@ export default function Careers() {
         <div className="container stack">
           <SectionLabel num="03" label="Hiring process" />
           <div className={s.headRow}>
-            <h2 className="h2">From application to offer.</h2>
-            <p className={`${s.headText} ${s.headTextNarrow}`}>
-              We aim to reply to every application within [00] working days.
-            </p>
+            <h2 className="h2">{page.hiringTitle}</h2>
+            {page.hiringIntro && <p className={`${s.headText} ${s.headTextNarrow}`}>{page.hiringIntro}</p>}
           </div>
           <ol className={s.steps}>
             {hiringSteps.map((st, i) => (
-              <li key={st.title} className={s.step} data-reveal style={delay(i * 90)}>
+              <li key={i} className={s.step} data-reveal style={delay(i * 90)}>
                 <div className={s.stepHead}>
                   <span
                     className={[s.stepNum, i === hiringSteps.length - 1 && s.stepNumLast].filter(Boolean).join(' ')}
@@ -203,11 +199,11 @@ export default function Careers() {
       <SplitBand
         tone="dark"
         size="lg"
-        image={img.siteColumns}
+        image={page.openImage}
         num="04"
         label="Open application"
-        title="Don’t see your role?"
-        text="Structural, MEP or site engineer who wants to design and build? Send your CV and a note on the work you want to do."
+        title={page.openTitle}
+        text={page.openText}
         primary={{ to: '/contact', label: 'Get in touch' }}
         secondary={{ to: site.contact.careersEmailHref, label: site.contact.careersEmail, mono: true }}
       />

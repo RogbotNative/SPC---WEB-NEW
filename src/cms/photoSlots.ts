@@ -115,7 +115,7 @@ export const photoSlots: PhotoSlot[] = [
     label: 'Project gallery — photo 3',
     group: 'Projects',
     shape: 'Landscape',
-    usedOn: ['Project pages: gallery', 'Insights: slab pour note', 'Services: Geotechnical investigation & load testing'],
+    usedOn: ['Project pages: gallery', 'Insights: slab pour note'],
   },
 
   // Other pages
@@ -124,7 +124,7 @@ export const photoSlots: PhotoSlot[] = [
     label: 'Careers — main photo',
     group: 'Other pages',
     shape: 'Landscape',
-    usedOn: ['Careers: top of the page', 'Services: Topographical & as-built survey'],
+    usedOn: ['Careers: top of the page'],
   },
 ]
 

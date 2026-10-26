@@ -6,7 +6,7 @@ import { ArrowRight } from '../components/ui/Icons'
 import { SectionLabel } from '../components/ui/SectionLabel'
 import { Seo } from '../components/ui/Seo'
 import { site } from '../config/site'
-import { projects, sectorNames, sectorOrder, type Sector } from '../data/projects'
+import { projects, projectsPage as page, sectorNames, sectorOrder, type Sector } from '../data/projects'
 import s from './Projects.module.css'
 
 const delay = (ms: number) => ({ '--reveal-delay': `${ms}ms` }) as CSSProperties
@@ -23,29 +23,6 @@ const filterOptions: ChipOption<Filter>[] = [
     label: sectorNames[id],
     count: pad(projects.filter((p) => p.sector === id).length),
   })),
-]
-
-const sectors = [
-  {
-    title: 'Residential',
-    text: 'Apartment towers, villas and gated communities — frames, basements and services planned into the layouts from day one.',
-    items: ['Flat-slab & transfer structures', 'Water supply, drainage & STP', 'Fire hydrants & sprinklers'],
-  },
-  {
-    title: 'Commercial',
-    text: 'Offices, retail and fit-outs — long spans and clear ceiling zones, with HVAC and power sized for how the floors are used.',
-    items: ['Long-span & post-tensioned floors', 'HVAC & ventilation', 'Electrical, lighting & ELV'],
-  },
-  {
-    title: 'Institutional',
-    text: 'Schools, campuses and public buildings — ductile detailing for seismic safety, and services that are easy to maintain.',
-    items: ['Seismic design to IS 1893', 'Fire detection & alarms', 'Audits, retrofits & strengthening'],
-  },
-  {
-    title: 'Industrial',
-    text: 'Plants, warehouses and utility buildings — steel frames, machine foundations and plant rooms laid out around the equipment.',
-    items: ['Structural steel & sheds', 'Equipment foundations', 'Pump rooms & pipework'],
-  },
 ]
 
 export default function Projects() {
@@ -77,11 +54,8 @@ export default function Projects() {
         <div className={`container ${s.heroInner}`}>
           <SectionLabel num="C" label="Projects" tone="dark" rule={false} />
           <div className={s.heroRow}>
-            <h1 className={s.heroTitle}>Selected work</h1>
-            <p className={`lead ${s.heroLead}`}>
-              A selection of structural, MEP and site supervision commissions across residential, commercial,
-              institutional and industrial buildings.
-            </p>
+            <h1 className={s.heroTitle}>{page.heroTitle}</h1>
+            {page.heroLead && <p className={`lead ${s.heroLead}`}>{page.heroLead}</p>}
           </div>
 
           <div className={s.filterBar}>
@@ -158,10 +132,10 @@ export default function Projects() {
       <section className="section section--white">
         <div className="container stack">
           <SectionLabel num="02" label="Sectors" />
-          <h2 className="h2">Four sectors. One way of working.</h2>
+          <h2 className="h2">{page.sectorsTitle}</h2>
           <div className={s.sectors}>
-            {sectors.map((sec, i) => (
-              <article key={sec.title} className={s.sector} data-reveal style={delay(i * 100)}>
+            {page.sectors.map((sec, i) => (
+              <article key={i} className={s.sector} data-reveal style={delay(i * 100)}>
                 <div className={s.sectorHead}>
                   <span>{pad(i + 1)}</span>
                   <span className={s.sectorRule} aria-hidden="true" />

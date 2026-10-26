@@ -64,7 +64,7 @@ export default function Testimonials() {
     <div className={s.page}>
       <UnsavedGuard dirty={dirty && !saving} />
       <PageHeader
-        num="03"
+        num="09"
         label="Testimonials"
         title="Testimonials"
         intro="What clients say about SPC, shown on the home page. With more than one, visitors can click through them. Turn “Show on website” off to hide one without deleting it."

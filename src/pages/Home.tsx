@@ -84,7 +84,7 @@ export default function Home() {
         <div className={`container ${s.heroInner}`}>
           <div className={s.heroGrid}>
             <div className={s.heroText}>
-              <SectionLabel num="A" label="Audit · Construction · Design" tone="dark" rule={false} />
+              <SectionLabel num="A" label={serviceCategories.map((c) => c.title).join(' · ')} tone="dark" rule={false} />
               <h1 className={`display-xl ${s.heroTitle}`}>
                 <span>Engineered</span>
                 <span className="accent">to simplify.</span>
@@ -180,14 +180,14 @@ export default function Home() {
                 <ul className={`hairlist ${s.serviceList}`}>
                   {c.services.map((item) => (
                     <li key={item.id}>
-                      <Link to={`/services#${item.id}`} className={s.serviceItem}>
+                      <Link to={`/services/${c.id}/${item.id}`} className={s.serviceItem}>
                         {item.shortTitle}
                         <Plus size={14} className={s.plus} />
                       </Link>
                     </li>
                   ))}
                 </ul>
-                <ButtonLink to={`/services#${c.id}`} variant="text" arrow className={s.serviceLink}>
+                <ButtonLink to={`/services/${c.id}`} variant="text" arrow className={s.serviceLink}>
                   {c.linkLabel}
                 </ButtonLink>
               </article>

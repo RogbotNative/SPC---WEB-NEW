@@ -83,6 +83,15 @@ export function applyImageOverrides(overrides: Record<string, string> | undefine
   }
 }
 
+/**
+ * A photo named in edited page content (see src/cms/pages.ts): either a key of the registry above — so a photo
+ * replaced from the admin panel's Photos page shows here too — or the address of an uploaded photo.
+ */
+export function photo(ref: string): string {
+  if (Object.hasOwn(img, ref)) return img[ref as ImageKey]
+  return /^(https:\/\/|\/(?!\/))/.test(ref) ? ref : ''
+}
+
 export const brand = {
   markColor,
   markReverse,

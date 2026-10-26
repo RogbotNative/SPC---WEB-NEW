@@ -38,7 +38,9 @@ npm run dev       # dev server at http://localhost:5173
 | Route | Page |
 |---|---|
 | `/` | Home |
-| `/services` | Services: audit (A-100), construction (C-200), design (D-300), engagement models, FAQ. Each service has an anchor, e.g. `/services#non-destructive-tests` |
+| `/services` | Services: audit (A-100), design (B-200), construction (C-300), engagement models, FAQ |
+| `/services/:category` | One category and its services, e.g. `/services/audit` |
+| `/services/:category/:service` | One service, e.g. `/services/audit/non-destructive-tests` |
 | `/projects` | Project index with sector filter (`?sector=residential`) |
 | `/projects/:slug` | Case study template (`/projects/project-01` … `project-09`) |
 | `/process` | Five-stage process |
@@ -52,17 +54,17 @@ npm run dev       # dev server at http://localhost:5173
 
 ## Editing content
 
-Most content lives in data files, so you rarely need to touch page code.
+Most content lives in data files, so you rarely need to touch page code. The Services, About, Projects, Careers and Insights pages can also be edited in the admin panel (see below); their data files hold the content the site launched with, which the website shows until a page is first saved there.
 
 | What | Where |
 |---|---|
 | Phone, email, address, hours, reply time, home-page stats, testimonial, map, form endpoints | **`src/config/site.ts`** |
-| Projects and case-study details | `src/data/projects.ts` |
-| Service categories and services (also used by the home page, footer and contact form), engagement options, FAQ, design codes | `src/data/services.ts` |
+| Projects and case-study details, sector notes | `src/data/projects.ts` |
+| Service categories and services (also used by the home page, footer and contact form), engagement options, FAQ | `src/data/services.ts` |
 | Process stages | `src/data/process.ts` |
-| Articles | `src/data/insights.ts`. Set `to` on an article to turn its card into a link. |
+| Placeholder articles, Insights page wording | `src/data/insights.ts`. Set `to` on an article to turn its card into a link. |
 | Job openings, hiring steps | `src/data/careers.ts` |
-| About page (principles, leadership, software, memberships) | `src/pages/About.tsx` (constants at the top) |
+| About page (story, principles, leadership, design codes, software, memberships) | `src/data/about.ts` |
 | Photos | `src/assets/images/` registered in `src/assets/index.ts` |
 | Logo files | `src/assets/brand/`, plus `public/favicon.svg`, `public/apple-touch-icon.png` and `public/og-image.png` |
 
@@ -104,6 +106,7 @@ forms: {
 
 A password-protected panel where the client can, without touching code:
 
+- **Website pages — Services, About, Projects, Careers, Insights:** edit the wording, lists and photos of each page. On Services, add, reorder or delete service categories and the services in them (each gets its own page, its web address made from its name); on Projects, add projects and fill in their case studies; on Careers, add or remove open roles. Photos can be uploaded or picked from the site's own photo library. "Put back original" returns a page to the content it launched with. The server checks every save against the page's schema (`src/cms/pages.ts`).
 - **Photos:** replace any photo on the site (or drag one onto its card). Photos are resized in the browser to 2400 px and saved as WebP, and their location data is removed. "Put back original" undoes a replacement.
 - **Testimonials:** add, edit, reorder, hide or delete the quotes on the home page. If there is more than one, visitors can click through them.
 - **Blog:** write Insights posts in a Word-style editor with headings, bold, lists, quotes, links, photos and alignment. Pasting from Word keeps the formatting. Posts can be saved as drafts, published, taken offline, featured or deleted. Once the first post is published, the sample notes on `/insights` are replaced, and each post gets its own page at `/insights/<slug>`.
@@ -141,7 +144,7 @@ Run `npm run dev` and open `http://localhost:5173/admin`. Sign in with the tempo
 | `api/` | Vercel functions: `content` and `post` are public; `admin/*` handles sign-in, content, posts, uploads and activity |
 | `api/_lib/` | Auth, password hashing, storage (Blob or local), validation, activity log |
 | `src/admin/` | The admin panel (loaded only when `/admin` is opened) |
-| `src/cms/` | Shared content types, the list of replaceable photos (`photoSlots.ts`) and the runtime loader |
+| `src/cms/` | Shared content types, the editable pages and their schemas (`pages.ts`, `schema.ts`), the list of replaceable photos (`photoSlots.ts`) and the runtime loader |
 
 ## Deploying
 

@@ -20,6 +20,16 @@ const router = createBrowserRouter([
       { index: true, element: <Home />, handle: h('dark', 'A-00', 'Home') },
       { path: 'about', lazy: page(() => import('./pages/About')), handle: h('dark', 'A-02', 'About') },
       { path: 'services', lazy: page(() => import('./pages/Services')), handle: h('light', 'A-03', 'Services') },
+      {
+        path: 'services/:category',
+        lazy: page(() => import('./pages/ServiceCategory')),
+        handle: h('dark', 'A-03', 'Service category'),
+      },
+      {
+        path: 'services/:category/:service',
+        lazy: page(() => import('./pages/ServiceDetail')),
+        handle: h('dark', 'A-03', 'Service'),
+      },
       { path: 'projects', lazy: page(() => import('./pages/Projects')), handle: h('dark', 'A-04', 'Projects') },
       {
         path: 'projects/:slug',

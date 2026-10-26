@@ -302,6 +302,14 @@
   aspect-ratio: 304 / 360;
 }
 
+img.portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  background: var(--placeholder);
+}
+
 .leaderName {
   margin-top: 24px;
   font-family: var(--font-display);
@@ -437,6 +445,21 @@
   border-color: rgba(255, 255, 255, 0.3);
   letter-spacing: 0.12em;
   color: rgba(255, 255, 255, 0.72);
+}
+
+/* A named membership (set in the admin panel) in place of the dashed placeholder */
+.membershipName {
+  display: flex;
+  align-items: center;
+  min-height: 88px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--white);
 }
 
 /* ================= Studio band ================= */
@@ -678,6 +701,10 @@
 
   .credentials .membership {
     height: 72px;
+  }
+
+  .membershipName {
+    min-height: 72px;
   }
 
   .cta {

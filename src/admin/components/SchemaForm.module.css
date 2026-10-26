@@ -1,0 +1,334 @@
+/* Page editor form (SchemaForm.tsx) */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sectionBody {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Short fields share a row; everything else spans it */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 16px;
+}
+
+.cell {
+  min-width: 0;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+textarea.compact {
+  min-height: 0;
+}
+
+/* Hint on the left, character counter on the right */
+.foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.foot > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.foot > :last-child:not(:first-child) {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.over {
+  color: var(--error);
+}
+
+/* ---------------- Photos ---------------- */
+.photo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.photoRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px 20px;
+}
+
+.photoFrame {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 220px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--navy-900);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--on-dark-muted);
+}
+
+.photoFrame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photoBusy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(0, 32, 63, 0.72);
+  color: var(--white);
+}
+
+.photoSide {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Photo library dialog */
+.library {
+  width: min(960px, calc(100vw - 32px));
+}
+
+.libraryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  max-height: min(60vh, 560px);
+  overflow-y: auto;
+  padding: 2px;
+}
+
+.libraryItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 6px;
+  border: 2px solid var(--line);
+  background: var(--white);
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: left;
+  color: var(--ink);
+  transition: border-color 0.2s ease;
+}
+
+.libraryItem img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--paper);
+}
+
+.libraryItem:hover {
+  border-color: var(--steel);
+}
+
+.libraryCurrent {
+  border-color: var(--steel);
+  background: #eef5fa;
+}
+
+/* ---------------- Lists of entries ---------------- */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.listHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.listTools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.textBtn {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+
+.textBtn:hover {
+  text-decoration: underline;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--steel);
+}
+
+/* A list inside an entry (services inside a category) sits on a tinted ground */
+.itemBody .item {
+  background: #fafbfc;
+  border-left-color: var(--steel-300);
+}
+
+.itemHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 4px;
+}
+
+.itemOpen > .itemHead {
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.itemToggle {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--navy);
+}
+
+button.itemToggle:hover .itemTitle {
+  color: var(--steel);
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--steel);
+  transform: rotate(-90deg);
+  transition: transform 0.2s var(--ease-out);
+}
+
+[aria-expanded='true'] > .chevron {
+  transform: none;
+}
+
+.itemNum {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+
+.itemTitle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.itemSub {
+  flex-shrink: 0;
+  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.itemActions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.itemBody {
+  padding: 20px;
+}
+
+.add {
+  align-self: flex-start;
+}
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .itemBody {
+    padding: 16px 12px;
+  }
+
+  .photoFrame {
+    width: 100%;
+  }
+
+  .itemActions {
+    gap: 4px;
+  }
+
+  /* Room for the entry's name first on a phone, wrapping rather than cut short */
+  .itemSub {
+    display: none;
+  }
+
+  .itemTitle {
+    padding: 8px 0;
+    line-height: 1.3;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}

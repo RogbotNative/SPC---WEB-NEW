@@ -87,7 +87,7 @@ export default function Security() {
   return (
     <div className={s.page}>
       <PageHeader
-        num="05"
+        num="10"
         label="Security"
         title="Security & activity"
         intro="Change your sign-in email and password, and see every sign-in — including wrong passwords — and every change made in this panel, with the time, device and internet address."

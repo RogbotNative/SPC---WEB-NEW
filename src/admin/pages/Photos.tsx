@@ -57,7 +57,7 @@ export default function Photos() {
   return (
     <div className={s.page}>
       <PageHeader
-        num="02"
+        num="08"
         label="Photos"
         title="Photos"
         intro="Click “Replace photo” (or drag a photo onto a card) to swap it for one of your own. Large phone photos are shrunk automatically and location data is removed."

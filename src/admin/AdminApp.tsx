@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useState, type FormEvent, type ReactElement } from 'react'
 import { NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { brand } from '../assets'
 import { Button } from '../components/ui/Button'
@@ -7,9 +7,14 @@ import { cx } from './format'
 import s from './admin.module.css'
 import { api, ApiError, SIGNED_OUT_EVENT } from './api'
 import {
+  IconBook,
+  IconBriefcase,
+  IconBuilding,
   IconClose,
   IconDashboard,
   IconExternal,
+  IconInfo,
+  IconLayers,
   IconLock,
   IconLogout,
   IconMenu,
@@ -23,6 +28,7 @@ import { useAdmin } from './adminContext'
 import { AdminProvider } from './context'
 import Blog from './pages/Blog'
 import Dashboard from './pages/Dashboard'
+import PageEditor from './pages/PageEditor'
 import Photos from './pages/Photos'
 import PostEditor from './pages/PostEditor'
 import Security from './pages/Security'
@@ -133,8 +139,8 @@ function Login({ notice, setupError, onSignedIn }: { notice?: string; setupError
           Site admin<span>Engineered to simplify.</span>
         </h1>
         <p className={s.loginArtNote}>
-          Replace photos, update testimonials and write for the Insights blog. Changes appear on the website within a
-          minute.
+          Edit services and pages, replace photos, update testimonials and write for the Insights blog. Changes appear
+          on the website within a minute.
         </p>
       </div>
       <div className={s.loginPane}>
@@ -197,12 +203,35 @@ function Login({ notice, setupError, onSignedIn }: { notice?: string; setupError
 
 /* ------------------------------------------------------------------ */
 
-const navItems = [
-  { to: '/admin', end: true, label: 'Dashboard', Icon: IconDashboard },
-  { to: '/admin/photos', label: 'Photos', Icon: IconPhoto },
-  { to: '/admin/testimonials', label: 'Testimonials', Icon: IconQuote },
-  { to: '/admin/blog', label: 'Blog', Icon: IconPen },
-  { to: '/admin/security', label: 'Security', Icon: IconShield },
+interface NavItem {
+  to: string
+  end?: boolean
+  label: string
+  Icon: (p: { size?: number }) => ReactElement
+}
+
+/** Menu, in groups. Page numbers (01, 02…) run on across groups and match each page's heading. */
+const navGroups: { label: string; items: NavItem[] }[] = [
+  { label: '', items: [{ to: '/admin', end: true, label: 'Dashboard', Icon: IconDashboard }] },
+  {
+    label: 'Website pages',
+    items: [
+      { to: '/admin/pages/services', label: 'Services', Icon: IconLayers },
+      { to: '/admin/pages/about', label: 'About', Icon: IconInfo },
+      { to: '/admin/pages/projects', label: 'Projects', Icon: IconBuilding },
+      { to: '/admin/pages/careers', label: 'Careers', Icon: IconBriefcase },
+      { to: '/admin/pages/insights', label: 'Insights', Icon: IconBook },
+    ],
+  },
+  {
+    label: 'More content',
+    items: [
+      { to: '/admin/blog', label: 'Blog', Icon: IconPen },
+      { to: '/admin/photos', label: 'Photos', Icon: IconPhoto },
+      { to: '/admin/testimonials', label: 'Testimonials', Icon: IconQuote },
+    ],
+  },
+  { label: 'Account', items: [{ to: '/admin/security', label: 'Security', Icon: IconShield }] },
 ]
 
 function Shell({ onSignOut }: { onSignOut: () => Promise<void> }) {
@@ -240,13 +269,25 @@ function Shell({ onSignOut }: { onSignOut: () => Promise<void> }) {
           </span>
         </div>
         <nav aria-label="Admin" className={s.nav}>
-          {navItems.map(({ to, end, label, Icon }, i) => (
-            <NavLink key={to} to={to} end={end} className={({ isActive }) => cx(s.navLink, isActive && s.navActive)}>
-              <span className={s.navNum}>{String(i + 1).padStart(2, '0')}</span>
-              <Icon />
-              {label}
-            </NavLink>
-          ))}
+          {navGroups.map((group, g) => {
+            const first = navGroups.slice(0, g).reduce((n, gr) => n + gr.items.length, 0)
+            return (
+              <div key={group.label || 'main'} className={s.navGroup} role={group.label ? 'group' : undefined} aria-label={group.label || undefined}>
+                {group.label && (
+                  <span className={s.navGroupLabel} aria-hidden="true">
+                    {group.label}
+                  </span>
+                )}
+                {group.items.map(({ to, end, label, Icon }, i) => (
+                  <NavLink key={to} to={to} end={end} className={({ isActive }) => cx(s.navLink, isActive && s.navActive)}>
+                    <span className={s.navNum}>{String(first + i + 1).padStart(2, '0')}</span>
+                    <Icon />
+                    {label}
+                  </NavLink>
+                ))}
+              </div>
+            )
+          })}
         </nav>
         <div className={s.sideFoot}>
           <div className={s.who}>
@@ -267,6 +308,7 @@ function Shell({ onSignOut }: { onSignOut: () => Promise<void> }) {
       <main className={s.main} id="main">
         <Routes>
           <Route index element={<Dashboard />} />
+          <Route path="pages/:page" element={<PageEditor />} />
           <Route path="photos" element={<Photos />} />
           <Route path="testimonials" element={<Testimonials />} />
           <Route path="blog" element={<Blog />} />

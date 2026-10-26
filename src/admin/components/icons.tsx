@@ -56,6 +56,12 @@ export const IconEye = (p: P) => <Svg {...p}><>
     <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
     <circle cx="12" cy="12" r="3" />
   </>,</Svg>
+export const IconLayers = (p: P) => <Svg {...p}><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17l9 5 9-5" /></Svg>
+export const IconBuilding = (p: P) => <Svg {...p}><path d="M4 21V5l8-2v18M12 9h8v12M3 21h18M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2" /></Svg>
+export const IconInfo = (p: P) => <Svg {...p}><path d="M12 11v6M12 7.5v.5M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0z" /></Svg>
+export const IconBriefcase = (p: P) => <Svg {...p}><path d="M3 8h18v12H3zM8 8V5h8v3M3 13h18" /></Svg>
+export const IconBook = (p: P) => <Svg {...p}><path d="M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2V5zM4 20a2 2 0 0 0 2 2h14v-4" /></Svg>
+export const IconChevron = (p: P) => <Svg {...p}><path d="M6 9l6 6 6-6" /></Svg>
 export const IconClock = (p: P) => <Svg {...p}><>
     <circle cx="12" cy="12" r="9" />
     <path d="M12 7v5l3 2" />

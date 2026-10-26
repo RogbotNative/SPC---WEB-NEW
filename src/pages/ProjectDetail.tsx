@@ -6,7 +6,7 @@ import { Figure } from '../components/ui/Figure'
 import { ArrowRight } from '../components/ui/Icons'
 import { SectionLabel } from '../components/ui/SectionLabel'
 import { Seo } from '../components/ui/Seo'
-import { getNextProject, getProject, getProjectDetail, getProjectDisciplines } from '../data/projects'
+import { getNextProject, getProject, getProjectDisciplines, getScopeBullets } from '../data/projects'
 import { disciplines as allDisciplines, type DisciplineId } from '../data/services'
 import NotFound from './NotFound'
 import s from './ProjectDetail.module.css'
@@ -26,32 +26,40 @@ export default function ProjectDetail() {
   const project = getProject(slug)
   if (!project) return <NotFound />
 
-  const detail = getProjectDetail(project)
   const scopeIds = getProjectDisciplines(project)
+  const bullets = getScopeBullets(project)
   const scopeDisciplines = allDisciplines.filter((d) => scopeIds.includes(d.id))
   const next = getNextProject(project.slug)
 
+  // Details left empty in the admin panel are left off the page.
   const narrative = [
-    { title: 'The brief', text: detail.brief },
-    { title: 'Our approach', text: detail.approach },
-    { title: 'The outcome', text: detail.outcome },
-  ]
+    { title: 'The brief', text: project.brief },
+    { title: 'Our approach', text: project.approach },
+    { title: 'The outcome', text: project.outcome },
+  ].filter((n) => n.text)
 
   const dataCells = [
-    { label: 'Client', value: detail.client },
+    { label: 'Client', value: project.client },
     { label: 'Location', value: project.city },
     { label: 'Sector', value: project.sectorLabel },
-    { label: 'Status', value: detail.status },
-    { label: 'Built-up area', value: detail.area },
-    { label: 'Storeys', value: detail.storeys },
-    { label: 'Structural system', value: detail.structuralSystem },
+    { label: 'Status', value: project.status },
+    { label: 'Built-up area', value: project.area },
+    { label: 'Storeys', value: project.storeys },
+    { label: 'Structural system', value: project.structuralSystem },
     { label: 'SPC scope', value: project.scope, accent: true },
-    { label: 'Design codes', value: detail.codes, wide: true },
-    { label: 'Software', value: detail.software },
-    { label: 'Duration', value: detail.duration },
-  ]
+    { label: 'Design codes', value: project.codes, wide: true },
+    { label: 'Software', value: project.software },
+    { label: 'Duration', value: project.duration },
+  ].filter((c) => c.value)
 
-  const [lead, ...rest] = detail.gallery.slice(0, 3)
+  const [lead, ...rest] = project.gallery.slice(0, 3)
+  const hasCaseStudy = Boolean(project.headline || narrative.length)
+  // Section numbers follow the sections actually shown.
+  let n = 1
+  const caseNum = hasCaseStudy ? pad(++n) : ''
+  const scopeNum = scopeDisciplines.length > 0 ? pad(++n) : ''
+  const galleryNum = lead ? pad(++n) : ''
+  const moreNum = pad(++n)
 
   return (
     <>
@@ -149,29 +157,33 @@ export default function ProjectDetail() {
       </section>
 
       {/* ---------------- 02 Case study ---------------- */}
-      <section className="section section--white">
-        <div className="container stack">
-          <SectionLabel num="02" label="Case study" />
-          <h2 className={`h2 ${s.headline}`}>{detail.headline}</h2>
-          <div className={s.narrative}>
-            {narrative.map((n, i) => (
-              <div key={n.title} className={s.narrativeRow} data-reveal style={delay(i * 80)}>
-                <div className={s.narrativeHead}>
-                  <span className={s.narrativeNum}>{pad(i + 1)}</span>
-                  <h3 className="h3">{n.title}</h3>
-                </div>
-                <p className={s.narrativeText}>{n.text}</p>
+      {hasCaseStudy && (
+        <section className="section section--white">
+          <div className="container stack">
+            <SectionLabel num={caseNum} label="Case study" />
+            <h2 className={`h2 ${s.headline}`}>{project.headline || 'Case study'}</h2>
+            {narrative.length > 0 && (
+              <div className={s.narrative}>
+                {narrative.map((row, i) => (
+                  <div key={row.title} className={s.narrativeRow} data-reveal style={delay(i * 80)}>
+                    <div className={s.narrativeHead}>
+                      <span className={s.narrativeNum}>{pad(i + 1)}</span>
+                      <h3 className="h3">{row.title}</h3>
+                    </div>
+                    <p className={s.narrativeText}>{row.text}</p>
+                  </div>
+                ))}
               </div>
-            ))}
+            )}
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ---------------- 03 Scope by discipline ---------------- */}
       {scopeDisciplines.length > 0 && (
         <section className="section bg-grid-dark">
           <div className="container stack">
-            <SectionLabel num="03" label="Scope by discipline" tone="dark" />
+            <SectionLabel num={scopeNum} label="Scope by discipline" tone="dark" />
             <div className={s.scopeHead}>
               <h2 className="h2">Scope on this project.</h2>
               <span className={s.scopeSummary}>{project.scope}</span>
@@ -188,7 +200,7 @@ export default function ProjectDetail() {
                   </div>
                   <h3 className={s.scopeTitle}>{d.title}</h3>
                   <ol className={s.scopeList}>
-                    {(detail.scopeBullets[d.id] ?? []).map((item, j) => (
+                    {bullets[d.id].map((item, j) => (
                       <li key={item}>
                         <span>{pad(j + 1)}</span>
                         {item}
@@ -206,21 +218,20 @@ export default function ProjectDetail() {
       {lead && (
         <section className="section section--paper">
           <div className="container stack">
-            <SectionLabel num={scopeDisciplines.length > 0 ? '04' : '03'} label="Gallery" />
+            <SectionLabel num={galleryNum} label="Gallery" />
             <h2 className="h2">From drawings to site.</h2>
             <div className={[s.gallery, rest.length === 0 && s.gallerySingle].filter(Boolean).join(' ')}>
               {[lead, ...rest].map((g, i) => (
                 <div
-                  key={g.src + i}
+                  key={g.image + i}
                   className={i === 0 ? s.galleryLead : s.galleryItem}
                   data-reveal
                   style={delay(i * 110)}
                 >
                   <Figure
-                    src={g.src}
+                    src={g.image}
                     alt={g.alt}
-                    caption={`Fig. ${pad(i + 1)} — ${g.caption}`}
-                    objectPosition={g.objectPosition}
+                    caption={`Fig. ${pad(i + 1)}${g.caption ? ` — ${g.caption}` : ''}`}
                     className={s.galleryFigure}
                   />
                 </div>
@@ -234,11 +245,7 @@ export default function ProjectDetail() {
       <section className="section section--white">
         <div className="container stack">
           <div className={s.moreHead}>
-            <SectionLabel
-              num={pad(3 + (scopeDisciplines.length > 0 ? 1 : 0) + (lead ? 1 : 0))}
-              label="More work"
-              className={s.moreLabel}
-            />
+            <SectionLabel num={moreNum} label="More work" className={s.moreLabel} />
             <ButtonLink to="/projects" variant="text" arrow>
               All projects
             </ButtonLink>

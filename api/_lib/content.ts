@@ -1,6 +1,8 @@
 /** Reading, validating and saving admin-managed content. */
 import type { Post, PostMeta, PostTopic, PublicContent, SiteContent, Testimonial } from '../../src/cms/types.js'
+import { isPageId, pageSchemas, type PageId } from '../../src/cms/pages.js'
 import { isPhotoKey } from '../../src/cms/photoSlots.js'
+import { ContentError, validate } from '../../src/cms/schema.js'
 import { HttpError } from './http.js'
 import { readJson, removeFile, writeJson } from './storage.js'
 
@@ -9,7 +11,14 @@ const postFile = (id: string) => `cms/posts/${id}.json`
 
 export const TOPICS: PostTopic[] = ['structural', 'mep', 'site', 'codes']
 
-const emptySite = (): SiteContent => ({ version: 1, updatedAt: new Date(0).toISOString(), images: {}, testimonials: null, posts: [] })
+const emptySite = (): SiteContent => ({
+  version: 1,
+  updatedAt: new Date(0).toISOString(),
+  images: {},
+  testimonials: null,
+  posts: [],
+  pages: {},
+})
 
 export async function readSite(): Promise<SiteContent> {
   const site = await readJson<SiteContent>(SITE_FILE)
@@ -29,6 +38,7 @@ export function toPublic(site: SiteContent): PublicContent {
     posts: site.posts
       .filter((p) => p.status === 'published')
       .sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? '')),
+    pages: site.pages,
   }
 }
 
@@ -68,6 +78,18 @@ export function validateImages(input: unknown): Record<string, string> {
     out[key] = url
   }
   return out
+}
+
+/** Page content from the page editors (see src/cms/pages.ts), checked against the page's schema. */
+export function validatePage(page: unknown, input: unknown): { page: PageId; content: Record<string, unknown> } {
+  if (!isPageId(page)) throw new HttpError(400, 'Unknown page.')
+  try {
+    const content = validate(pageSchemas[page], input, (ref) => isPhotoKey(ref) || isAllowedImageUrl(ref))
+    return { page, content }
+  } catch (e) {
+    if (e instanceof ContentError) throw new HttpError(400, e.message)
+    throw e
+  }
 }
 
 export function validateTestimonials(input: unknown): Testimonial[] {

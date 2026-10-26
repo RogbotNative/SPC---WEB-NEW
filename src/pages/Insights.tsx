@@ -8,7 +8,7 @@ import { ArrowRight, CheckIcon } from '../components/ui/Icons'
 import { SectionLabel } from '../components/ui/SectionLabel'
 import { Seo } from '../components/ui/Seo'
 import { site } from '../config/site'
-import { articles, topics, type Article, type TopicId } from '../data/insights'
+import { articles, insightsPage as page, topics, type Article, type TopicId } from '../data/insights'
 import s from './Insights.module.css'
 
 const delay = (ms: number) => ({ '--reveal-delay': `${ms}ms` }) as CSSProperties
@@ -188,14 +188,11 @@ export default function Insights() {
           <div className={s.heroGrid}>
             <div className={s.heroTitleBlock}>
               <SectionLabel num="F" label="Insights" rule={false} />
-              <h1 className={s.heroTitle}>Insights</h1>
+              <h1 className={s.heroTitle}>{page.heroTitle}</h1>
             </div>
             <div className={s.heroIntro}>
-              <p className={s.heroSub}>Notes from the drawing board and the site.</p>
-              <p className="body">
-                Short, practical notes on structural systems, building services, codes and site practice — for
-                architects, developers and the engineers who work with them.
-              </p>
+              {page.heroSub && <p className={s.heroSub}>{page.heroSub}</p>}
+              {page.heroText && <p className="body">{page.heroText}</p>}
             </div>
           </div>
 
@@ -296,22 +293,22 @@ export default function Insights() {
       )}
 
       {/* ---------------- 03 Newsletter ---------------- */}
-      <section className={`section bg-grid-dark ${s.newsletter}`} aria-labelledby="newsletter-title">
-        <div className={`container ${s.newsletterGrid}`}>
-          <div className={s.newsletterText} data-reveal>
-            <SectionLabel num="03" label="Newsletter" tone="dark" rule={false} />
-            <h2 id="newsletter-title" className="h2">
-              New notes, [monthly].
-            </h2>
-            <p className={s.newsletterLead}>
-              Practical notes on structure, building services and site practice, sent when they are published.
-            </p>
+      {page.showNewsletter && (
+        <section className={`section bg-grid-dark ${s.newsletter}`} aria-labelledby="newsletter-title">
+          <div className={`container ${s.newsletterGrid}`}>
+            <div className={s.newsletterText} data-reveal>
+              <SectionLabel num="03" label="Newsletter" tone="dark" rule={false} />
+              <h2 id="newsletter-title" className="h2">
+                {page.newsletterTitle}
+              </h2>
+              {page.newsletterText && <p className={s.newsletterLead}>{page.newsletterText}</p>}
+            </div>
+            <div data-reveal style={delay(120)}>
+              <Newsletter />
+            </div>
           </div>
-          <div data-reveal style={delay(120)}>
-            <Newsletter />
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
     </>
   )
 }

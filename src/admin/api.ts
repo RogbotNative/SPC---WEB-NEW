@@ -1,4 +1,5 @@
 /** Calls to the admin API. Every request carries the X-SPC-Admin header the server requires. */
+import type { PageId } from '../cms/pages'
 import type { ActivityEntry, Post, PostStatus, PostTopic, SessionInfo, SiteContent, Testimonial } from '../cms/types'
 
 export class ApiError extends Error {
@@ -55,6 +56,11 @@ export const api = {
     call<SiteContent>('/api/admin/content', { method: 'PUT', body: JSON.stringify({ images }) }),
   saveTestimonials: (testimonials: Testimonial[]) =>
     call<SiteContent>('/api/admin/content', { method: 'PUT', body: JSON.stringify({ testimonials }) }),
+  savePage: (page: PageId, content: Record<string, unknown>) =>
+    call<SiteContent>('/api/admin/content', { method: 'PUT', body: JSON.stringify({ page, content }) }),
+  /** Puts a page back to the content the website launched with. */
+  resetPage: (page: PageId) =>
+    call<SiteContent>('/api/admin/content', { method: 'PUT', body: JSON.stringify({ page, content: null }) }),
   post: (id: string) => call<Post>(`/api/admin/posts?id=${encodeURIComponent(id)}`),
   savePost: (draft: PostDraft) => call<Post>('/api/admin/posts', { method: 'POST', body: JSON.stringify(draft) }),
   deletePost: (id: string) => call<{ ok: true }>(`/api/admin/posts?id=${encodeURIComponent(id)}`, { method: 'DELETE' }),

@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom'
 import { brand } from '../../assets'
 import { site } from '../../config/site'
-import { serviceCategories } from '../../data/services'
+import { serviceCategories, servicesPage } from '../../data/services'
 import s from './Footer.module.css'
 
 const services = [
-  ...serviceCategories.map((c) => ({ to: `/services#${c.id}`, label: c.title })),
-  { to: '/services#engagement', label: 'Ways to engage' },
+  ...serviceCategories.map((c) => ({ to: `/services/${c.id}`, label: c.title })),
+  ...(servicesPage.showEngagement ? [{ to: '/services#engagement', label: 'Ways to engage' }] : []),
 ]
 
 const company = [

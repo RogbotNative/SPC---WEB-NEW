@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { Bubble } from '../../components/ui/SectionLabel'
 import s from '../admin.module.css'
 
@@ -68,6 +68,8 @@ export function ConfirmDialog({
   onCancel: () => void
 }) {
   const ref = useRef<HTMLDialogElement>(null)
+  // Several dialogs can share a page (the page editors have one per list), so each needs its own title id.
+  const titleId = useId()
   useEffect(() => {
     const d = ref.current
     if (!d) return
@@ -75,9 +77,9 @@ export function ConfirmDialog({
     if (!open && d.open) d.close()
   }, [open])
   return (
-    <dialog ref={ref} className={s.dialog} onCancel={(e) => (e.preventDefault(), onCancel())} aria-labelledby="confirm-title">
+    <dialog ref={ref} className={s.dialog} onCancel={(e) => (e.preventDefault(), onCancel())} aria-labelledby={titleId}>
       <div className={s.dialogBody}>
-        <h2 id="confirm-title" className={s.dialogTitle}>
+        <h2 id={titleId} className={s.dialogTitle}>
           {title}
         </h2>
         <div className={s.intro}>{children}</div>

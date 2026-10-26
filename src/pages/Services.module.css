@@ -318,6 +318,309 @@
   color: var(--steel-300);
 }
 
+/* ---- Card media + title links (cards lead to their own page) ---- */
+.cardMedia {
+  display: block;
+}
+
+.cardTitleLink {
+  color: inherit;
+  text-decoration: none;
+  background-image: linear-gradient(var(--steel), var(--steel));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 1px;
+  transition:
+    background-size 0.4s var(--ease-out),
+    color 0.3s ease;
+}
+
+.cardTitleLink:hover {
+  color: var(--steel);
+  background-size: 100% 1px;
+}
+
+/* The whole card lifts when the title is hovered or focused. */
+.cardMedia :global(img),
+.catCardInner :global(img) {
+  transition: transform 0.6s var(--ease-out);
+}
+
+.cardMedia:hover :global(img) {
+  transform: scale(1.03);
+}
+
+:global(.bg-grid-dark) .cardTitleLink:hover {
+  color: var(--steel-300);
+}
+
+/* ================= Services index: the three divisions ================= */
+.catCards {
+  display: grid;
+  gap: 48px 32px;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.catCard {
+  display: flex;
+}
+
+.catCardInner {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.catCardTitle {
+  margin-top: 24px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 34px;
+  line-height: 1.1;
+  color: var(--navy);
+}
+
+.catCardList {
+  margin-top: 24px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.catCardList li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line-soft);
+  font-size: 15px;
+  line-height: 21px;
+  color: var(--ink);
+}
+
+.catCardCta {
+  margin-top: 24px;
+  align-self: flex-start;
+}
+
+/* ================= Category page ================= */
+.catHero {
+  padding-bottom: 88px;
+}
+
+.catHeroTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.catBack {
+  flex-shrink: 0;
+}
+
+.catHeroTitle {
+  margin-top: 40px;
+  max-width: 16ch;
+}
+
+.catHeroTitle span {
+  display: block;
+}
+
+.catHeroLead {
+  margin-top: 28px;
+  max-width: 62ch;
+  color: var(--on-dark);
+}
+
+.catHeroCta {
+  margin-top: 28px;
+}
+
+/* ================= Service detail page ================= */
+.detHero {
+  padding-bottom: 80px;
+}
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--steel-300);
+}
+
+.crumbs a {
+  color: var(--steel-300);
+  text-decoration: none;
+}
+
+.crumbs a:hover {
+  color: var(--white);
+}
+
+.detCode {
+  display: block;
+  margin-top: 36px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--steel-300);
+}
+
+.detTitle {
+  margin-top: 14px;
+  max-width: 18ch;
+}
+
+.detLead {
+  margin-top: 26px;
+  max-width: 62ch;
+  color: var(--on-dark);
+}
+
+/* Service photos vary between portrait and landscape; crop them all to one banner shape. */
+.detFigure {
+  margin-top: 8px;
+  aspect-ratio: 21 / 9;
+  overflow: hidden;
+}
+
+.detFigure img {
+  position: absolute;
+  inset: 0;
+}
+
+.detBody {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.detPara {
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--slate);
+  text-wrap: pretty;
+}
+
+.detCta {
+  margin-top: 28px;
+}
+
+.detScopeTitle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+
+.detScope .cardList {
+  margin-top: 12px;
+}
+
+.detFull {
+  max-width: 78ch;
+}
+
+.detFull .detPara {
+  margin-top: 14px;
+  font-size: 16px;
+}
+
+.detFullList {
+  margin-top: 18px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.detFullList li {
+  position: relative;
+  padding: 14px 0 14px 26px;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.detFullList li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 24px;
+  width: 10px;
+  height: 1px;
+  background: var(--steel);
+}
+
+/* ---- "Also in this category" ---- */
+.siblings {
+  border-top: 1px solid var(--line-soft);
+}
+
+.sibling {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line-soft);
+  text-decoration: none;
+  color: inherit;
+}
+
+.siblingCode {
+  flex-shrink: 0;
+  width: 56px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--steel);
+}
+
+.siblingText {
+  display: block;
+  flex-grow: 1;
+}
+
+.siblingTitle {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--navy);
+  transition: color 0.3s ease;
+}
+
+.siblingSummary {
+  display: block;
+  margin-top: 8px;
+  max-width: 70ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--slate);
+  text-wrap: pretty;
+}
+
+.siblingArrow {
+  flex-shrink: 0;
+  color: var(--steel);
+  transition: transform 0.35s var(--ease-out);
+}
+
+.sibling:hover .siblingTitle {
+  color: var(--steel);
+}
+
+.sibling:hover .siblingArrow {
+  transform: translateX(6px);
+}
+
 /* ---- "Full scope" panel under a service's scope lines ---- */
 .scopeButton {
   display: flex;
@@ -949,6 +1252,19 @@
     aspect-ratio: 16 / 10;
   }
 
+  .catCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detBody {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .detFigure {
+    aspect-ratio: 16 / 9;
+  }
+
   .engHead {
     flex-direction: column;
     align-items: flex-start;
@@ -1014,9 +1330,18 @@
   }
 
   .cards,
-  .cardsThree {
+  .cardsThree,
+  .catCards {
     grid-template-columns: 1fr;
     row-gap: 48px;
+  }
+
+  .sibling {
+    gap: 16px;
+  }
+
+  .siblingCode {
+    width: 44px;
   }
 
   .cardTitle {

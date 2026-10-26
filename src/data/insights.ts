@@ -1,10 +1,27 @@
 import { img } from '../assets'
-import { getContent } from '../cms/runtime'
+import type { InsightsContent } from '../cms/pages'
+import { getContent, getPage } from '../cms/runtime'
 import type { PostMeta } from '../cms/types'
 
 import { topics, type TopicId } from './topics'
 
 export { topics, type TopicId }
+
+/**
+ * Wording around the posts on the Insights page — editable from the admin panel (/admin → Insights).
+ * This is what the site launched with, used until the page is first saved there.
+ */
+export const defaultInsightsContent: InsightsContent = {
+  heroTitle: 'Insights',
+  heroSub: 'Notes from the drawing board and the site.',
+  heroText:
+    'Short, practical notes on structural systems, building services, codes and site practice — for architects, developers and the engineers who work with them.',
+  showNewsletter: true,
+  newsletterTitle: 'New notes, [monthly].',
+  newsletterText: 'Practical notes on structure, building services and site practice, sent when they are published.',
+}
+
+export const insightsPage = getPage('insights', defaultInsightsContent)
 
 export interface Article {
   id: string

@@ -1,15 +1,18 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { ActivityEntry } from '../../cms/types'
+import { pageSchemas, type PageContent, type PageId } from '../../cms/pages'
 import { photoSlots } from '../../cms/photoSlots'
+import { allFields, conform } from '../../cms/schema'
 import { cx, timeAgo, deviceName, formatUntil } from '../format'
 import s from '../admin.module.css'
 import d from './Dashboard.module.css'
 import { api } from '../api'
-import { IconExternal, IconPen, IconPhoto, IconQuote, IconShield } from '../components/icons'
+import { IconBuilding, IconExternal, IconInfo, IconLayers, IconPen, IconPhoto, IconQuote, IconShield } from '../components/icons'
 import { ActivityList } from './Security'
 import { PageHeader, Panel } from '../components/ui'
 import { useAdmin } from '../adminContext'
+import { pageDefaults } from '../pageDefaults'
 
 const greeting = () => {
   const h = new Date().getHours()
@@ -30,7 +33,36 @@ export default function Dashboard() {
   const shown = content.testimonials?.filter((t) => t.visible).length ?? 0
   const failedSince = activity?.filter((e) => e.type === 'login_failed' && (!session.lastLogin || e.at > session.lastLogin.at)).length ?? 0
 
+  /** A page's content as the website currently shows it. */
+  const pageNow = <K extends PageId>(id: K) =>
+    conform(allFields(pageSchemas[id]), content.pages[id], pageDefaults[id]) as unknown as PageContent[K]
+  const { categories } = pageNow('services')
+  const serviceCount = categories.reduce((n, c) => n + c.services.length, 0)
+  const projectCount = pageNow('projects').projects.length
+  const roleCount = pageNow('careers').roles.length
+
   const actions = [
+    {
+      to: '/admin/pages/services',
+      Icon: IconLayers,
+      title: 'Edit services',
+      text: 'Add a service, or change what the Services page says.',
+      stat: `${categories.length} categories · ${serviceCount} services`,
+    },
+    {
+      to: '/admin/pages/projects',
+      Icon: IconBuilding,
+      title: 'Edit projects',
+      text: 'Add a project or fill in its case study.',
+      stat: `${projectCount} project${projectCount === 1 ? '' : 's'} on the website`,
+    },
+    {
+      to: '/admin/pages/about',
+      Icon: IconInfo,
+      title: 'Edit other pages',
+      text: 'About, Careers and Insights — wording, people and open roles.',
+      stat: `${roleCount} open role${roleCount === 1 ? '' : 's'} on Careers`,
+    },
     {
       to: '/admin/photos',
       Icon: IconPhoto,
