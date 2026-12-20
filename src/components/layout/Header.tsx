@@ -1,46 +1,32 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
-import { brand } from '../../assets'
-import { nav, site } from '../../config/site'
-import { ButtonLink } from '../ui/Button'
-import { CloseIcon, MenuIcon } from '../ui/Icons'
+import { NavLink, useLocation } from 'react-router-dom'
+import { nav, secondaryNav, site } from '../../config/site'
+import { CloseIcon, MailIcon, MenuIcon, PhoneIcon } from '../ui/Icons'
 import s from './Header.module.css'
+import { Logo } from './Logo'
 
-export type HeaderVariant = 'dark' | 'light'
-
-function Logo({ tone, className }: { tone: HeaderVariant; className?: string }) {
-  const dark = tone === 'dark'
+/** Company email and phone, in the blue strip and the mobile menu. */
+function ContactLinks() {
   return (
-    <Link to="/" className={[s.logo, className].filter(Boolean).join(' ')} aria-label={`${site.name}, home`}>
-      <img src={dark ? brand.markReverse : brand.markColor} alt="" className={s.mark} width={21} height={52} />
-      <span className={s.logoText}>
-        <img
-          src={dark ? brand.wordmarkWhite : brand.wordmarkNavy}
-          alt=""
-          className={s.wordmark}
-          width={184}
-          height={20}
-        />
-        <span className={s.descriptor}>{site.descriptor}</span>
-      </span>
-    </Link>
+    <>
+      <a href={site.contact.emailHref}>
+        <MailIcon />
+        {site.contact.email}
+      </a>
+      <a href={site.contact.phoneHref}>
+        <PhoneIcon />
+        {site.contact.phoneDisplay}
+      </a>
+    </>
   )
 }
 
-export function Header({ variant }: { variant: HeaderVariant }) {
-  const [scrolled, setScrolled] = useState(false)
+/** Blue contact strip, then a white bar with the logo and navigation. The strip scrolls away; the bar stays. */
+export function Header() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
   const toggleRef = useRef<HTMLButtonElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
-
-  // Solid background once the page scrolls.
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   // Close the mobile menu whenever the route changes.
   const [lastPath, setLastPath] = useState(pathname)
@@ -72,90 +58,81 @@ export function Header({ variant }: { variant: HeaderVariant }) {
     toggleRef.current?.focus()
   }
 
-  const headerClass = [s.header, s[variant], (scrolled || variant === 'light') && s.solid].filter(Boolean).join(' ')
+  const linkClass =
+    (base: string, active: string) =>
+    ({ isActive }: { isActive: boolean }) =>
+      isActive ? `${base} ${active}` : base
 
   return (
     <>
-      <header className={headerClass}>
+      <header className={s.header}>
+        <div className={s.utility}>
+          <div className={`container ${s.utilityInner}`}>
+            <ContactLinks />
+          </div>
+        </div>
         <div className={`container ${s.bar}`}>
-          <Logo tone={variant} />
+          <Logo className={s.logo} imgClassName={s.logoImg} />
 
           <nav aria-label="Primary" className={s.nav}>
             {nav.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) => [s.navLink, isActive && s.active].filter(Boolean).join(' ')}
-              >
+              <NavLink key={item.to} to={item.to} end={item.to === '/'} className={linkClass(s.navLink, s.active)}>
                 {item.label}
               </NavLink>
             ))}
           </nav>
 
-          <div className={s.actions}>
-            <a href={site.contact.phoneHref} className={s.phone}>
-              {site.contact.phoneDisplay}
-            </a>
-            <ButtonLink to="/contact" arrow className={s.cta}>
-              Start a project
-            </ButtonLink>
-            <button
-              ref={toggleRef}
-              type="button"
-              className={s.toggle}
-              aria-label="Open menu"
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              onClick={() => setOpen(true)}
-            >
-              <MenuIcon />
-            </button>
-          </div>
+          <button
+            ref={toggleRef}
+            type="button"
+            className={s.toggle}
+            aria-label="Open menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen(true)}
+          >
+            <MenuIcon size={28} />
+          </button>
         </div>
       </header>
 
       <div
         id="mobile-menu"
-        className={[s.menu, 'bg-grid-dark', open && s.menuOpen].filter(Boolean).join(' ')}
+        className={[s.menu, open && s.menuOpen].filter(Boolean).join(' ')}
         role="dialog"
         aria-modal="true"
         aria-label="Site menu"
         hidden={!open}
       >
         <div className={`container ${s.menuBar}`}>
-          <Logo tone="dark" />
+          <Logo className={s.logo} imgClassName={s.logoImg} />
           <button ref={closeRef} type="button" className={s.toggle} aria-label="Close menu" onClick={closeMenu}>
-            <CloseIcon />
+            <CloseIcon size={28} />
           </button>
         </div>
         <div className={`container ${s.menuBody}`}>
           <nav aria-label="Mobile">
-            <ol className={s.menuList}>
-              <li>
-                <NavLink to="/" end className={({ isActive }) => [s.menuLink, isActive && s.menuActive].filter(Boolean).join(' ')}>
-                  <span className={s.menuNum}>00</span>
-                  Home
-                </NavLink>
-              </li>
-              {nav.map((item, i) => (
+            <ul>
+              {nav.map((item) => (
                 <li key={item.to}>
-                  <NavLink
-                    to={item.to}
-                    className={({ isActive }) => [s.menuLink, isActive && s.menuActive].filter(Boolean).join(' ')}
-                  >
-                    <span className={s.menuNum}>{String(i + 1).padStart(2, '0')}</span>
+                  <NavLink to={item.to} end={item.to === '/'} className={linkClass(s.menuLink, s.menuActive)}>
                     {item.label}
                   </NavLink>
                 </li>
               ))}
-            </ol>
+            </ul>
+            <ul className={s.menuSecondary}>
+              {secondaryNav.map((item) => (
+                <li key={item.to}>
+                  <NavLink to={item.to} className={linkClass(s.menuSmallLink, s.menuActive)}>
+                    {item.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
           </nav>
-          <ButtonLink to="/contact" arrow block>
-            Start a project
-          </ButtonLink>
           <div className={s.menuContact}>
-            <a href={site.contact.phoneHref}>{site.contact.phoneDisplay}</a>
-            <a href={site.contact.emailHref}>{site.contact.email}</a>
+            <ContactLinks />
           </div>
         </div>
       </div>

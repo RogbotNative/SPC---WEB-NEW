@@ -1,19 +1,17 @@
 import { Outlet, ScrollRestoration, useMatches } from 'react-router-dom'
 import { useReveal } from '../../hooks/useReveal'
 import { Footer } from './Footer'
-import { Header, type HeaderVariant } from './Header'
+import { Header } from './Header'
 
 /** Per-route settings, declared on each route's `handle` in App.tsx. */
 export interface RouteHandle {
-  /** "dark" = transparent header over a navy hero; "light" = white header. */
-  header: HeaderVariant
   /** Drawing number shown in the footer title block, e.g. "A-02". */
   sheet: string
   /** Sheet name shown in the footer title block. */
   sheetTitle: string
 }
 
-const fallback: RouteHandle = { header: 'light', sheet: 'A-00', sheetTitle: 'Page' }
+const fallback: RouteHandle = { sheet: 'A-00', sheetTitle: 'Page' }
 
 export function Layout() {
   const matches = useMatches()
@@ -26,7 +24,7 @@ export function Layout() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <Header variant={handle.header} />
+      <Header />
       <main id="main" tabIndex={-1}>
         <Outlet />
       </main>

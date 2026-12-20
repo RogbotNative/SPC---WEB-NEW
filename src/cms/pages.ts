@@ -104,8 +104,9 @@ export interface AboutContent {
   story: string[]
   principlesTitle: string
   principles: { title: string; text: string }[]
-  leadershipTitle: string
-  leaders: { name: string; role: string; bio: string; photo: string }[]
+  teamTitle: string
+  teamSubtitle: string
+  team: { name: string; role: string; bio: string; photo: string }[]
   credentialsTitle: string
   codesMeta: string
   codes: string[]
@@ -319,12 +320,12 @@ const servicesSchema: PageSchema = {
   sections: [
     {
       title: 'Top of the page',
-      fields: [heroTitle('Audit, design / and construction — under'), heroAccent(), area('heroLead', 'Introduction', 400)],
+      fields: [heroTitle('Design, audit / and construction — under'), heroAccent(), area('heroLead', 'Introduction', 400)],
     },
     {
       title: 'Service categories',
       intro:
-        'Each category has its own page listing its services, and each service has a page of its own. The order here is the order on the website.',
+        'Each category has its own page listing its services, and each service has a page of its own. Design, Audit and Construction always come first on the website, in that order; categories you add follow in the order here.',
       fields: [
         text('divisionsTitle', 'Section title', 80),
         area('divisionsIntro', 'Section introduction', 300, { rows: 2 }),
@@ -402,14 +403,18 @@ const aboutSchema: PageSchema = {
       ],
     },
     {
-      title: 'Leadership',
+      title: 'Our team',
+      intro: 'Each person has a tab; the first one is open when the page loads.',
+      // New keys, not the former “leadershipTitle” and “leaders”: an About page saved before this section
+      // changed shows the new team, and keeps everything else that was saved (see conform in schema.ts).
       fields: [
-        text('leadershipTitle', 'Section title', 120),
-        list('leaders', 'People', 'Person', 'name', 12, [
+        text('teamTitle', 'Section title', 120),
+        text('teamSubtitle', 'Line under the title', 160),
+        list('team', 'People', 'Person', 'name', 12, [
           text('name', 'Name', 80, { short: true, required: true }),
-          text('role', 'Role', 80, { short: true }),
-          text('bio', 'Qualification and experience', 160, { short: true }),
-          photo('photo', 'Portrait', { optional: true, hint: 'Upright photos crop best. Without one, a placeholder is shown.' }),
+          text('role', 'Role', 80, { short: true, required: true }),
+          area('bio', 'About this person', 1200, { hint: 'Optional. Use only text this person has approved.' }),
+          photo('photo', 'Portrait', { optional: true, hint: 'Optional. Use only a confirmed photo of this person. Upright photos crop best.' }),
         ], { subtitleKey: 'role' }),
       ],
     },
@@ -622,7 +627,7 @@ export const pages: { id: PageId; title: string; path: string; intro: string }[]
     intro:
       'The service categories and every service in them, plus the rest of the Services page. Add a service with “Add service” under its category.',
   },
-  { id: 'about', title: 'About', path: '/about', intro: 'The story, principles, leadership and credentials on the About page.' },
+  { id: 'about', title: 'About', path: '/about', intro: 'The story, principles, team and credentials on the About page.' },
   {
     id: 'projects',
     title: 'Projects',

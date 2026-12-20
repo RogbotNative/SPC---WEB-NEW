@@ -21,36 +21,16 @@
   gap: 28px;
 }
 
-.lockup {
-  display: flex;
-  align-items: flex-end;
-  gap: 18px;
+/* The logo's colours need a white ground */
+.logo {
   width: fit-content;
+  padding: 16px 20px;
+  background: var(--white);
 }
 
-.mark {
-  width: 36px;
-  height: 90px;
-}
-
-.lockupText {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding-bottom: 4px;
-}
-
-.wordmark {
-  width: 276px;
-  height: 30px;
-}
-
-.tagline {
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: var(--steel-300);
+.logoImg {
+  width: auto;
+  height: 112px;
 }
 
 .about {
@@ -190,16 +170,6 @@
 
   .col:last-child {
     grid-column: 1 / -1;
-  }
-
-  .wordmark {
-    width: 220px;
-    height: 24px;
-  }
-
-  .mark {
-    width: 29px;
-    height: 72px;
   }
 
   .titleBlock {

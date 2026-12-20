@@ -9,7 +9,7 @@ interface Props {
   label?: string
   title: ReactNode
   text?: ReactNode
-  /** Background photo (rendered under a navy scrim). Omit for the plain blueprint grid. */
+  /** Background photo (rendered under a navy scrim). Omit for plain navy. */
   image?: string
   primary?: { to: string; label: string }
   /** Defaults to the phone number. */
@@ -27,7 +27,7 @@ export function CtaBand({
   secondary = { to: site.contact.phoneHref, label: site.contact.phoneDisplay, mono: true },
 }: Props) {
   return (
-    <section className={[s.band, !image && 'bg-grid-dark'].filter(Boolean).join(' ')}>
+    <section className={[s.band, !image && 'bg-navy'].filter(Boolean).join(' ')}>
       {image && (
         <>
           <img src={image} alt="" className={s.bg} loading="lazy" decoding="async" />

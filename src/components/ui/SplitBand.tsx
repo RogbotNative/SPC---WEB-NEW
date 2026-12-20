@@ -15,7 +15,7 @@ interface Props {
   label: string
   title: ReactNode
   text: ReactNode
-  /** "light" = blueprint paper ground; "dark" = navy (photo under a scrim when `image` is given). */
+  /** "light" = paper ground; "dark" = navy (photo under a scrim when `image` is given). */
   tone?: 'light' | 'dark'
   image?: string
   /** "xl" = 120px title (Process), "lg" = 104px title (Careers). */
@@ -32,7 +32,7 @@ export function SplitBand({ num, label, title, text, tone = 'dark', image, size 
   const dark = tone === 'dark'
   return (
     <section
-      className={[s.band, dark && s.dark, !dark && 'bg-grid-light on-light', dark && !image && 'bg-grid-dark']
+      className={[s.band, dark && s.dark, !dark && 'bg-paper on-light', dark && !image && 'bg-navy']
         .filter(Boolean)
         .join(' ')}
     >

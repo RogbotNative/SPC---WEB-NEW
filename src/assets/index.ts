@@ -1,5 +1,6 @@
 /* Image registry — every photo used on the site is imported here so Vite can fingerprint it.
-   Photos are free-licence images from Unsplash (unsplash.com/license) used as stand-ins.
+   heroBanner is SPC's own photo, from the banner of its previous website (spcservices.in). The rest are
+   free-licence images from Unsplash (unsplash.com/license) used as stand-ins.
    Replace them with SPC's own project photography before launch: drop the new file into
    src/assets/images/ with the same name, or add a new import below. */
 
@@ -15,6 +16,7 @@ import electrician from './images/electrician.webp'
 import fireCeiling from './images/fire-ceiling.webp'
 import glassTowers from './images/glass-towers.webp'
 import hardhat from './images/hardhat.webp'
+import heroBanner from './images/hero-banner.jpg'
 import heroTower from './images/hero-tower.webp'
 import highriseDusk from './images/highrise-dusk.webp'
 import hvacUnit from './images/hvac-unit.webp'
@@ -29,6 +31,7 @@ import studio from './images/studio.webp'
 import team from './images/team.webp'
 import villa from './images/villa.webp'
 
+import logoOfficial from './brand/logo-official.png'
 import markColor from './brand/mark-color.svg'
 import markReverse from './brand/mark-reverse.svg'
 import wordmarkNavy from './brand/wordmark-navy.svg'
@@ -50,6 +53,7 @@ export const img = {
   fireCeiling,
   glassTowers,
   hardhat,
+  heroBanner,
   heroTower,
   highriseDusk,
   hvacUnit,
@@ -93,6 +97,8 @@ export function photo(ref: string): string {
 }
 
 export const brand = {
+  /** The full lockup from SPC's previous website. It has a white ground: use it on white only. */
+  logoOfficial,
   markColor,
   markReverse,
   wordmarkNavy,

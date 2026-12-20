@@ -73,3 +73,24 @@ export function CheckIcon({ size = 16, ...rest }: IconProps) {
     </svg>
   )
 }
+
+export function MailIcon({ size = 16, ...rest }: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" {...base(size)} {...rest}>
+      <path d="M1.5 3.5h13v9h-13zM2 4l6 5 6-5" stroke="currentColor" strokeWidth="1.4" />
+    </svg>
+  )
+}
+
+export function PhoneIcon({ size = 16, ...rest }: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" {...base(size)} {...rest}>
+      <path
+        d="M5.4 2 3 2.6C2.4 8.6 7.4 13.6 13.4 13l.6-2.4-3-1.6-1.4 1.3A8 8 0 0 1 5.7 6.4L7 5z"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}

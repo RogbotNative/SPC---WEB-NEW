@@ -183,7 +183,7 @@ export default function Insights() {
       />
 
       {/* ---------------- Hero (light) ---------------- */}
-      <section className={`section--white hero-offset ${s.hero}`}>
+      <section className={`section--white ${s.hero}`}>
         <div className={`container ${s.heroInner}`}>
           <div className={s.heroGrid}>
             <div className={s.heroTitleBlock}>
@@ -294,7 +294,7 @@ export default function Insights() {
 
       {/* ---------------- 03 Newsletter ---------------- */}
       {page.showNewsletter && (
-        <section className={`section bg-grid-dark ${s.newsletter}`} aria-labelledby="newsletter-title">
+        <section className={`section bg-navy ${s.newsletter}`} aria-labelledby="newsletter-title">
           <div className={`container ${s.newsletterGrid}`}>
             <div className={s.newsletterText} data-reveal>
               <SectionLabel num="03" label="Newsletter" tone="dark" rule={false} />

@@ -70,7 +70,7 @@ export default function ProjectDetail() {
       />
 
       {/* ---------------- Hero ---------------- */}
-      <section className={`bg-grid-dark hero-offset ${s.hero}`}>
+      <section className={`bg-navy ${s.hero}`}>
         <div className={s.heroMedia}>
           <img
             src={project.image}
@@ -181,7 +181,7 @@ export default function ProjectDetail() {
 
       {/* ---------------- 03 Scope by discipline ---------------- */}
       {scopeDisciplines.length > 0 && (
-        <section className="section bg-grid-dark">
+        <section className="section bg-navy">
           <div className="container stack">
             <SectionLabel num={scopeNum} label="Scope by discipline" tone="dark" />
             <div className={s.scopeHead}>

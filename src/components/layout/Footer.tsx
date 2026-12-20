@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
-import { brand } from '../../assets'
 import { site } from '../../config/site'
 import { serviceCategories, servicesPage } from '../../data/services'
 import s from './Footer.module.css'
+import { Logo } from './Logo'
 
 const services = [
   ...serviceCategories.map((c) => ({ to: `/services/${c.id}`, label: c.title })),
@@ -23,17 +23,11 @@ const YEAR = new Date().getFullYear()
 /** Site footer with a drawing title block. `sheet`/`title` change per page. */
 export function Footer({ sheet, title }: { sheet: string; title: string }) {
   return (
-    <footer className={`bg-grid-dark ${s.footer}`}>
+    <footer className={`bg-navy ${s.footer}`}>
       <div className={`container ${s.inner}`}>
         <div className={s.grid}>
           <div className={s.brand}>
-            <Link to="/" className={s.lockup} aria-label={`${site.name}, home`}>
-              <img src={brand.markReverse} alt="" className={s.mark} width={36} height={90} loading="lazy" />
-              <span className={s.lockupText}>
-                <img src={brand.wordmarkWhite} alt="" className={s.wordmark} width={276} height={30} loading="lazy" />
-                <span className={s.tagline}>{site.tagline}</span>
-              </span>
-            </Link>
+            <Logo className={s.logo} imgClassName={s.logoImg} />
             <p className={s.about}>
               Structural and MEP design, with site supervision through to handover — for residential, commercial
               and institutional buildings.

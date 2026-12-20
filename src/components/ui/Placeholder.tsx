@@ -1,6 +1,6 @@
 import s from './Placeholder.module.css'
 
-/** Blueprint-gridded box marking where a real image (portrait, logo, map) still has to go. */
+/** Plain box marking where a real image (portrait, logo, map) still has to go. */
 export function Placeholder({
   label,
   className,
