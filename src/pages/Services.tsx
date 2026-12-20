@@ -114,12 +114,12 @@ export default function Services() {
     <>
       <Seo
         title="Services"
-        description="Audit, design and construction services from one consultancy — structural audits and certification, non-destructive tests, geotechnical investigation and surveys, fire and life safety, electrical, gas and utility systems, BIM modeling, structural and MEP design, public health and HVAC engineering."
+        description="Design, audit and construction services from one consultancy — fire and life safety, electrical, gas and utility systems, BIM modeling, structural and MEP design, structural audits and certification, non-destructive tests, geotechnical investigation and surveys, public health and HVAC engineering."
         path="/services"
       />
 
       {/* ---------------- Hero ---------------- */}
-      <section className={`bg-grid-light hero-offset ${s.hero}`}>
+      <section className={`bg-paper ${s.hero}`}>
         <div className={`container ${s.heroInner}`}>
           <div className={s.heroText}>
             <SectionLabel num="B" label="Services" rule={false} />

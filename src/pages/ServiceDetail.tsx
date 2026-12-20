@@ -27,7 +27,7 @@ export default function ServiceDetail() {
       <Seo title={service.title} description={service.summary} path={`/services/${category.id}/${service.id}`} />
 
       {/* ---------------- Hero ---------------- */}
-      <section className={`bg-grid-dark hero-offset ${s.detHero}`}>
+      <section className={`bg-navy ${s.detHero}`}>
         <div className="container">
           <nav aria-label="Breadcrumb" className={s.crumbs}>
             <Link to="/services">Services</Link>

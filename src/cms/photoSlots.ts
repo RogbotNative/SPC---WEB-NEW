@@ -19,7 +19,7 @@ export interface PhotoSlot {
 
 export const photoSlots: PhotoSlot[] = [
   // Home page
-  { key: 'heroTower', label: 'Home — main photo', group: 'Home page', shape: 'Portrait', usedOn: ['Home: top of the page'] },
+  { key: 'heroBanner', label: 'Home — banner photo', group: 'Home page', shape: 'Landscape', usedOn: ['Home: top of the page'] },
   {
     key: 'officeServices',
     label: 'Home — coordination photo',
@@ -119,6 +119,13 @@ export const photoSlots: PhotoSlot[] = [
   },
 
   // Other pages
+  {
+    key: 'heroTower',
+    label: 'Tower under construction',
+    group: 'Other pages',
+    shape: 'Portrait',
+    usedOn: ['Not on a page now: can be picked from the photo library'],
+  },
   {
     key: 'hardhat',
     label: 'Careers — main photo',

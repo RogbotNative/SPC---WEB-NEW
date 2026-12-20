@@ -3,7 +3,7 @@
 Marketing website for **SP Consulting Services**, Structural & MEP Consultants — *Engineered To Simplify*.
 
 Built from the approved "Architectural premium" design: navy `#003366` and steel `#006699` from the logo,
-condensed display type, blueprint grids and drawing-sheet details (gridline bubbles, sheet codes, a title block in the footer).
+condensed display type, solid grounds and drawing-sheet details (gridline bubbles, sheet codes, a title block in the footer).
 
 ## Stack
 
@@ -38,13 +38,13 @@ npm run dev       # dev server at http://localhost:5173
 | Route | Page |
 |---|---|
 | `/` | Home |
-| `/services` | Services: audit (A-100), design (B-200), construction (C-300), engagement models, FAQ |
+| `/services` | Services: design (B-200), audit (A-100), construction (C-300), engagement models, FAQ |
 | `/services/:category` | One category and its services, e.g. `/services/audit` |
 | `/services/:category/:service` | One service, e.g. `/services/audit/non-destructive-tests` |
 | `/projects` | Project index with sector filter (`?sector=residential`) |
 | `/projects/:slug` | Case study template (`/projects/project-01` … `project-09`) |
 | `/process` | Five-stage process |
-| `/about` | Practice, principles, leadership, credentials |
+| `/about` | Practice, principles, team, credentials |
 | `/insights` | Articles with topic filter (`?topic=mep`) and newsletter sign-up |
 | `/careers` | Open roles with discipline filter, hiring process |
 | `/contact` | Enquiry form with validation and attachments, office map |
@@ -64,7 +64,7 @@ Most content lives in data files, so you rarely need to touch page code. The Ser
 | Process stages | `src/data/process.ts` |
 | Placeholder articles, Insights page wording | `src/data/insights.ts`. Set `to` on an article to turn its card into a link. |
 | Job openings, hiring steps | `src/data/careers.ts` |
-| About page (story, principles, leadership, design codes, software, memberships) | `src/data/about.ts` |
+| About page (story, principles, team, design codes, software, memberships) | `src/data/about.ts` |
 | Photos | `src/assets/images/` registered in `src/assets/index.ts` |
 | Logo files | `src/assets/brand/`, plus `public/favicon.svg`, `public/apple-touch-icon.png` and `public/og-image.png` |
 
@@ -72,17 +72,17 @@ Most content lives in data files, so you rarely need to touch page code. The Ser
 
 Anything in **[square brackets]** is a placeholder. Search the `src` folder for `[` to find them all. Key ones:
 
-- **`site.ts`:** phone, email, office address, hours, reply time, stats (`[00]+` …), testimonial, client-logo slots.
+- **`site.ts`:** careers email, hours, reply time, stats (`[00]+` …), testimonial, client-logo slots.
 - **`site.url`** (used for canonical/OG tags). Also replace the domain in `public/robots.txt` and `public/sitemap.xml`.
 - **Projects:** names, cities, client, area, storeys, status, case-study text and photos for each project.
-- **About:** founding year, founder, leadership names and portraits, professional memberships.
+- **About:** founding year, founder, approved team bios and portraits, professional memberships.
 - **Careers and Process:** experience ranges and durations (`[0–0]`), pour-notice hours, reply time.
 - **Insights:** dates and read times.
 - **To confirm with the client:** items marked **`[confirm]`**, such as software (ETABS, SAFE, Revit) and the design-code lists.
 
 ### Photos
 
-The current photos are free-licence stand-ins from [Unsplash](https://unsplash.com/license).
+Apart from the home-page banner (SPC's own, from its previous website), the current photos are free-licence stand-ins from [Unsplash](https://unsplash.com/license).
 **Replace the project photos with SPC's own work before launch**, because stock buildings presented as SPC projects would mislead clients.
 To swap a photo, overwrite the file in `src/assets/images/` (same name), or add a new file and register it in `src/assets/index.ts`.
 WebP at 1200–1600px wide keeps pages fast.
@@ -106,7 +106,7 @@ forms: {
 
 A password-protected panel where the client can, without touching code:
 
-- **Website pages — Services, About, Projects, Careers, Insights:** edit the wording, lists and photos of each page. On Services, add, reorder or delete service categories and the services in them (each gets its own page, its web address made from its name); on Projects, add projects and fill in their case studies; on Careers, add or remove open roles. Photos can be uploaded or picked from the site's own photo library. "Put back original" returns a page to the content it launched with. The server checks every save against the page's schema (`src/cms/pages.ts`).
+- **Website pages — Services, About, Projects, Careers, Insights:** edit the wording, lists and photos of each page. On Services, add, reorder or delete service categories and the services in them (Design, Audit and Construction always come first, in that order; each gets its own page, its web address made from its name); on Projects, add projects and fill in their case studies; on Careers, add or remove open roles. Photos can be uploaded or picked from the site's own photo library. "Put back original" returns a page to the content it launched with. The server checks every save against the page's schema (`src/cms/pages.ts`).
 - **Photos:** replace any photo on the site (or drag one onto its card). Photos are resized in the browser to 2400 px and saved as WebP, and their location data is removed. "Put back original" undoes a replacement.
 - **Testimonials:** add, edit, reorder, hide or delete the quotes on the home page. If there is more than one, visitors can click through them.
 - **Blog:** write Insights posts in a Word-style editor with headings, bold, lists, quotes, links, photos and alignment. Pasting from Word keeps the formatting. Posts can be saved as drafts, published, taken offline, featured or deleted. Once the first post is published, the sample notes on `/insights` are replaced, and each post gets its own page at `/insights/<slug>`.
@@ -158,7 +158,7 @@ The site is hosted on Vercel. Every push to `main` deploys automatically once th
 
 ```
 src/
-  App.tsx                 routes (+ per-route header style and footer sheet number)
+  App.tsx                 routes (+ per-route footer sheet number)
   main.tsx                fonts, global styles, app mount
   config/site.ts          company details & placeholders  ← edit me
   data/                   projects, services, process, insights, careers

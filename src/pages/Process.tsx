@@ -30,7 +30,7 @@ export default function Process() {
       />
 
       {/* ---------------- Hero + stage index ---------------- */}
-      <section className={`bg-grid-dark hero-offset ${s.hero}`}>
+      <section className={`bg-navy ${s.hero}`}>
         <div className={`container ${s.heroGrid}`}>
           <div className={s.heroText}>
             <SectionLabel num="E" label="Process" tone="dark" rule={false} />
@@ -142,7 +142,7 @@ export default function Process() {
       ))}
 
       {/* ---------------- 06 Coordination ---------------- */}
-      <section className={`section bg-grid-dark ${s.coordSection}`} aria-labelledby="coordination-title">
+      <section className={`section bg-navy ${s.coordSection}`} aria-labelledby="coordination-title">
         <div className={`container ${s.coord}`}>
           <Figure
             src={img.drawingsDesk}

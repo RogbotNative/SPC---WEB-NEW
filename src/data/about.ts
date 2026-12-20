@@ -49,13 +49,15 @@ export const defaultAboutContent: AboutContent = {
     },
   ],
 
-  leadershipTitle: 'The people who sign the drawings',
-  leaders: ['Principal — Structural', 'Principal — MEP', 'Head of site supervision', 'Design & BIM lead'].map((role) => ({
-    name: '[Name]',
-    role,
-    bio: '[Qualification, years of experience]',
-    photo: '',
-  })),
+  /* Names, roles and order confirmed by SPC. Add a bio or portrait only once SPC has approved it. */
+  teamTitle: 'OUR TEAM',
+  teamSubtitle: '(Key Associates in structure assessment)',
+  team: [
+    { name: 'Prakash NS', role: 'Business Associate', bio: '', photo: '' },
+    { name: 'Jagadeesh', role: 'Technical Associate', bio: '', photo: '' },
+    { name: 'Kamaladinni', role: 'Senior Associate / Advisor', bio: '', photo: '' },
+    { name: 'Subhash Kale', role: 'Construction Associate', bio: '', photo: '' },
+  ],
 
   credentialsTitle: 'The standards behind every sheet.',
   codesMeta: 'IS · NBC · ECBC',
@@ -90,5 +92,5 @@ export const aboutPage: AboutContent = {
   ...page,
   heroImage: photo(page.heroImage),
   studioImage: photo(page.studioImage),
-  leaders: page.leaders.map((l) => ({ ...l, photo: l.photo && photo(l.photo) })),
+  team: page.team.map((m) => ({ ...m, photo: m.photo && photo(m.photo) })),
 }

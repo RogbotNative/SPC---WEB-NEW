@@ -3,8 +3,8 @@ import type { ServiceCategoryEntry, ServiceEntry, ServicesContent } from '../cms
 import { getPage } from '../cms/runtime'
 
 /* ------------------------------------------------------------------
-   Services — the three core categories, in this order: Audit, Design, Construction.
-   Sheet codes follow the same order: A-100 Audit, B-200 Design, C-300 Construction.
+   Services — the three core categories, always shown in this order: Design, Audit, Construction
+   (see CATEGORY_ORDER below). Sheet codes: B-200 Design, A-100 Audit, C-300 Construction.
    Categories, services and their descriptions follow SPC's previous website (spcservices.in/service);
    the summaries and scope lines are written for this design.
    Everything here can be edited, and services added, from the admin panel (/admin → Services):
@@ -13,86 +13,16 @@ import { getPage } from '../cms/runtime'
    ------------------------------------------------------------------ */
 
 export const defaultServicesContent: ServicesContent = {
-  heroTitle: 'Audit, design\nand construction — under',
+  heroTitle: 'Design, audit\nand construction — under',
   heroAccent: 'one roof.',
   heroLead:
-    'Three divisions, one consultancy: from auditing and testing a building that already stands to designing and engineering a new one.',
+    'Three divisions, one consultancy: from designing and engineering a new building to auditing and testing one that already stands.',
 
   divisionsTitle: 'Three divisions',
   divisionsIntro:
     'Each division runs its own team and its own drawings — and they work from the same model when a project needs more than one.',
 
   categories: [
-    {
-      id: 'audit',
-      code: 'A-100',
-      title: 'Audit',
-      summary:
-        'Structural audits, stability certificates and non-destructive tests — an independent check on how a building is really performing, and on the ground under it.',
-      scope: 'Structural audit · Certification · NDT',
-      headingLine1: 'Tested on site.',
-      headingLine2: 'Certified on paper.',
-      intro:
-        'Independent structural audits of existing buildings, backed by non-destructive tests, geotechnical investigation and measured surveys on site — so decisions on repair, strengthening and certification rest on evidence, not guesswork.',
-      cta: 'Request an audit',
-      linkLabel: 'Explore audit',
-      image: 'siteEngineers',
-      imageAlt: 'Engineers in hard hats walking a construction site',
-      services: [
-        {
-          id: 'structural-audit',
-          code: 'A-110',
-          title: 'Structural audit & structural certification',
-          shortTitle: 'Structural audit & certification',
-          summary:
-            'A structured assessment of an existing building — inspection, testing and analysis — to establish its condition and safety, leading to a structural stability certificate and clear repair recommendations.',
-          body: 'SP Consulting Services is run by a team of experienced engineers with extensive knowledge of non-destructive testing on RC and steel structures, geotechnical investigation, pile load and plate load testing, and the other allied services of civil engineering. We provide professional engineering testing and consultancy services for all kinds of infrastructure projects.',
-          items: [
-            'Non-destructive & semi-destructive testing',
-            'Geotechnical investigation & load tests',
-            'Topographical & as-built surveys',
-          ],
-          detailIntro: 'Testing and consultancy services for all kinds of infrastructure projects:',
-          detailPoints: [
-            'Non-destructive testing (NDT) of RC and steel structures',
-            'Semi-destructive testing (SD) of RC and steel structures',
-            'Geotechnical investigation: soil test with foundation recommendation, by manual auger or by rig (calyx) boring',
-            'Plate load test',
-            'Pile load test',
-            'Topographical land survey and as-built survey of the building',
-          ],
-          image: 'apartments',
-          imageAlt: 'Facade of an occupied concrete apartment block',
-          imagePosition: 'center 35%',
-        },
-        {
-          id: 'non-destructive-tests',
-          code: 'A-120',
-          title: 'Non-destructive tests',
-          shortTitle: 'Non-destructive tests',
-          summary:
-            'On-site tests that gauge the strength and quality of concrete and locate its reinforcement — without cutting into or damaging the structure.',
-          body: 'Non-destructive and semi-destructive testing establishes the condition of concrete and steel without taking a structure apart, which matters most in a building that is still occupied and in use. Several tests are read alongside one another — strength, cover, corrosion potential and carbonation depth — so that an assessment never rests on a single reading.',
-          items: ['Rebound hammer test', 'Cover meter test', 'Ultrasonic pulse velocity test'],
-          detailIntro: 'Due diligence for structural stability includes:',
-          detailPoints: [
-            'Study of the structural system of the existing building and its present loading condition',
-            'Extraction of concrete core samples from identified RC members, to assess the compressive strength and density of in-situ concrete',
-            'Ultrasonic Pulse Velocity Test (UPVT) on typical RC columns and beams, to assess the quality of in-situ concrete',
-            'Rebound Hammer Test (RHT) on typical RC slabs, to assess the surface hardness and strength of the concrete near the surface',
-            'Cover Meter Study (CMT) on typical RC members, to map the peripheral reinforcement and the cover provided',
-            'Half-Cell Potential Test, to evaluate the corrosion potential of reinforcement in slabs, beams and columns',
-            'Carbonation test on RC members, to assess the depth of carbonation in the cover concrete',
-            'Ultrasonic thickness gauge test on structural steel members, to assess their remaining thickness',
-            'Dye Penetration Test (DPT) on welded joints, to assess the quality of the weld',
-            'Restoration, rehabilitation and strengthening measures where the assessment finds a deficiency',
-          ],
-          image: 'concreteFrame',
-          imageAlt: 'Bare concrete columns and slabs of a building frame',
-          imagePosition: 'center 35%',
-        },
-      ],
-    },
     {
       id: 'design',
       code: 'B-200',
@@ -188,6 +118,76 @@ export const defaultServicesContent: ServicesContent = {
           image: 'modernBuilding',
           imageAlt: 'Contemporary building with an angular glass facade',
           imagePosition: '',
+        },
+      ],
+    },
+    {
+      id: 'audit',
+      code: 'A-100',
+      title: 'Audit',
+      summary:
+        'Structural audits, stability certificates and non-destructive tests — an independent check on how a building is really performing, and on the ground under it.',
+      scope: 'Structural audit · Certification · NDT',
+      headingLine1: 'Tested on site.',
+      headingLine2: 'Certified on paper.',
+      intro:
+        'Independent structural audits of existing buildings, backed by non-destructive tests, geotechnical investigation and measured surveys on site — so decisions on repair, strengthening and certification rest on evidence, not guesswork.',
+      cta: 'Request an audit',
+      linkLabel: 'Explore audit',
+      image: 'siteEngineers',
+      imageAlt: 'Engineers in hard hats walking a construction site',
+      services: [
+        {
+          id: 'structural-audit',
+          code: 'A-110',
+          title: 'Structural audit & structural certification',
+          shortTitle: 'Structural audit & certification',
+          summary:
+            'A structured assessment of an existing building — inspection, testing and analysis — to establish its condition and safety, leading to a structural stability certificate and clear repair recommendations.',
+          body: 'SP Consulting Services is run by a team of experienced engineers with extensive knowledge of non-destructive testing on RC and steel structures, geotechnical investigation, pile load and plate load testing, and the other allied services of civil engineering. We provide professional engineering testing and consultancy services for all kinds of infrastructure projects.',
+          items: [
+            'Non-destructive & semi-destructive testing',
+            'Geotechnical investigation & load tests',
+            'Topographical & as-built surveys',
+          ],
+          detailIntro: 'Testing and consultancy services for all kinds of infrastructure projects:',
+          detailPoints: [
+            'Non-destructive testing (NDT) of RC and steel structures',
+            'Semi-destructive testing (SD) of RC and steel structures',
+            'Geotechnical investigation: soil test with foundation recommendation, by manual auger or by rig (calyx) boring',
+            'Plate load test',
+            'Pile load test',
+            'Topographical land survey and as-built survey of the building',
+          ],
+          image: 'apartments',
+          imageAlt: 'Facade of an occupied concrete apartment block',
+          imagePosition: 'center 35%',
+        },
+        {
+          id: 'non-destructive-tests',
+          code: 'A-120',
+          title: 'Non-destructive tests',
+          shortTitle: 'Non-destructive tests',
+          summary:
+            'On-site tests that gauge the strength and quality of concrete and locate its reinforcement — without cutting into or damaging the structure.',
+          body: 'Non-destructive and semi-destructive testing establishes the condition of concrete and steel without taking a structure apart, which matters most in a building that is still occupied and in use. Several tests are read alongside one another — strength, cover, corrosion potential and carbonation depth — so that an assessment never rests on a single reading.',
+          items: ['Rebound hammer test', 'Cover meter test', 'Ultrasonic pulse velocity test'],
+          detailIntro: 'Due diligence for structural stability includes:',
+          detailPoints: [
+            'Study of the structural system of the existing building and its present loading condition',
+            'Extraction of concrete core samples from identified RC members, to assess the compressive strength and density of in-situ concrete',
+            'Ultrasonic Pulse Velocity Test (UPVT) on typical RC columns and beams, to assess the quality of in-situ concrete',
+            'Rebound Hammer Test (RHT) on typical RC slabs, to assess the surface hardness and strength of the concrete near the surface',
+            'Cover Meter Study (CMT) on typical RC members, to map the peripheral reinforcement and the cover provided',
+            'Half-Cell Potential Test, to evaluate the corrosion potential of reinforcement in slabs, beams and columns',
+            'Carbonation test on RC members, to assess the depth of carbonation in the cover concrete',
+            'Ultrasonic thickness gauge test on structural steel members, to assess their remaining thickness',
+            'Dye Penetration Test (DPT) on welded joints, to assess the quality of the weld',
+            'Restoration, rehabilitation and strengthening measures where the assessment finds a deficiency',
+          ],
+          image: 'concreteFrame',
+          imageAlt: 'Bare concrete columns and slabs of a building frame',
+          imagePosition: 'center 35%',
         },
       ],
     },
@@ -332,8 +332,21 @@ export const defaultServicesContent: ServicesContent = {
 export type Service = ServiceEntry
 export type ServiceCategory = ServiceCategoryEntry
 
+/** The core categories come first, in this order, however they were saved; any added in the admin panel follow. */
+const CATEGORY_ORDER = ['design', 'audit', 'construction']
+const rank = (id: string) => (CATEGORY_ORDER.includes(id) ? CATEGORY_ORDER.indexOf(id) : CATEGORY_ORDER.length)
+
+/** The page title the site launched with. Saved unedited along with other changes, it still gets the new order. */
+const FORMER_HERO_TITLE = 'Audit, design\nand construction\u00a0— under'
+
+const saved = getPage('services', defaultServicesContent)
+
 /** The Services page as edited in the admin panel (or as launched). */
-export const servicesPage = getPage('services', defaultServicesContent)
+export const servicesPage: ServicesContent = {
+  ...saved,
+  heroTitle: saved.heroTitle === FORMER_HERO_TITLE ? defaultServicesContent.heroTitle : saved.heroTitle,
+  categories: [...saved.categories].sort((a, b) => rank(a.id) - rank(b.id)),
+}
 
 export const serviceCategories: ServiceCategory[] = servicesPage.categories.map((c) => ({
   ...c,

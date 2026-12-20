@@ -44,7 +44,7 @@ export default function Careers() {
       />
 
       {/* ---------------- Hero ---------------- */}
-      <section className={`bg-grid-dark hero-offset ${s.hero}`}>
+      <section className={`bg-navy ${s.hero}`}>
         <div className={`container ${s.heroGrid}`}>
           <div className={s.heroText}>
             <SectionLabel num="G" label="Careers" tone="dark" rule={false} />

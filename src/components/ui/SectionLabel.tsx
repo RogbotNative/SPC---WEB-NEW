@@ -4,7 +4,7 @@ interface Props {
   /** Text inside the gridline bubble, e.g. "01" or "A". */
   num: string
   label: string
-  /** Use "dark" on navy/blueprint grounds. */
+  /** Use "dark" on navy grounds. */
   tone?: 'light' | 'dark'
   /** Draw the hairline rule to the right (default true). */
   rule?: boolean

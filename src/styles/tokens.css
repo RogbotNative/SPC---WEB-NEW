@@ -38,9 +38,11 @@
   --gutter: clamp(20px, 4.45vw, 64px);
   --section-y: clamp(72px, 8.4vw, 120px);
   --stack-gap: clamp(36px, 3.9vw, 56px);
-  --header-h: 88px;
+  /* Blue contact strip, and the white navigation bar that stays on screen under it */
+  --utility-h: 40px;
+  --header-h: 108px;
 
-  /* Blueprint grid backgrounds */
+  /* Blueprint grid backgrounds: admin panel only */
   --grid-dark:
     linear-gradient(rgba(111, 179, 221, 0.06) 1px, transparent 1px),
     linear-gradient(90deg, rgba(111, 179, 221, 0.06) 1px, transparent 1px),
@@ -59,6 +61,6 @@
 
 @media (max-width: 1023px) {
   :root {
-    --header-h: 72px;
+    --header-h: 84px;
   }
 }

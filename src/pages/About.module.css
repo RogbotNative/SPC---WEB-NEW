@@ -275,71 +275,123 @@
   color: var(--navy);
 }
 
-/* ================= 03 Leadership ================= */
-.leaders {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 32px;
-}
-
-.leader {
+/* ================= Our team ================= */
+.team {
   display: flex;
   flex-direction: column;
+  gap: 28px;
 }
 
-/* Keep names, roles and bios on shared baselines across a row, even when a role wraps */
-@supports (grid-template-rows: subgrid) {
-  .leader {
-    display: grid;
-    grid-row: span 4;
-    grid-template-rows: subgrid;
-    row-gap: 0;
-    align-content: start;
-  }
-}
-
-.portrait {
-  aspect-ratio: 304 / 360;
-}
-
-img.portrait {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: cover;
+.teamHead,
+.profile {
   background: var(--placeholder);
 }
 
-.leaderName {
-  margin-top: 24px;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 32px;
-  line-height: 1;
-  color: var(--navy);
+.teamHead {
+  padding: clamp(28px, 3.4vw, 44px) 20px;
+  text-align: center;
 }
 
-.leaderRole {
+.teamHead p {
   margin-top: 10px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1.5;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--steel);
-}
-
-.leaderBio {
-  align-self: start;
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: clamp(16px, 1.32vw, 19px);
   color: var(--slate);
 }
 
-/* ================= 04 Credentials ================= */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 72px;
+  padding: 14px 18px;
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--slate);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.tabName {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.tab:hover {
+  border-color: var(--steel);
+}
+
+.tab[aria-selected='true'] {
+  border-color: var(--steel);
+  background: var(--steel);
+  color: var(--white);
+}
+
+.tab[aria-selected='true'] .tabName {
+  color: inherit;
+}
+
+.team .tab:focus-visible,
+.team .profile:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.profile {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: clamp(32px, 5vw, 72px);
+  padding: clamp(28px, 3.4vw, 48px);
+}
+
+.profile[hidden] {
+  display: none;
+}
+
+.profileText {
+  flex: 1;
+  min-width: 0;
+}
+
+.profileRole {
+  margin-top: 8px;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--steel-700);
+}
+
+.profileBio {
+  max-width: 75ch;
+  margin-top: 20px;
+  font-size: 17px;
+  line-height: 1.65;
+  white-space: pre-line;
+  color: var(--slate);
+}
+
+.portrait {
+  flex-shrink: 0;
+  width: 280px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* ================= 03 Credentials ================= */
 .credGrid {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
@@ -476,7 +528,7 @@ img.portrait {
   left: max(var(--gutter), (100% - var(--container)) / 2);
 }
 
-/* ================= 05 Next step ================= */
+/* ================= 04 Next step ================= */
 .cta {
   display: flex;
   flex-direction: column;
@@ -588,15 +640,6 @@ img.portrait {
   .story {
     grid-template-columns: 1fr;
   }
-
-  .leaders {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 48px;
-  }
-
-  .portrait {
-    aspect-ratio: 4 / 3;
-  }
 }
 
 @media (max-width: 767px) {
@@ -670,29 +713,21 @@ img.portrait {
     font-size: 26px;
   }
 
-  .leaders {
-    gap: 32px 16px;
+  .tabs {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+
+  .tab {
+    padding: 12px 14px;
+  }
+
+  .profile {
+    flex-direction: column;
+    gap: 24px;
   }
 
   .portrait {
-    aspect-ratio: 4 / 5;
-  }
-
-  .leaderName {
-    margin-top: 16px;
-    font-size: 26px;
-  }
-
-  .leaderRole {
-    margin-top: 8px;
-    font-size: 10px;
-    letter-spacing: 0.12em;
-  }
-
-  .leaderBio {
-    margin-top: 12px;
-    padding-top: 10px;
-    font-size: 14px;
+    width: min(100%, 320px);
   }
 
   .credGrid {

@@ -12,8 +12,8 @@ export const site = {
   contact: {
     phoneDisplay: '+91 99002 00777',
     phoneHref: 'tel:+919900200777',
-    email: '[hello@yourdomain.com]',
-    emailHref: 'mailto:hello@yourdomain.com',
+    email: 'info@spcservices.in',
+    emailHref: 'mailto:info@spcservices.in',
     careersEmail: '[careers@yourdomain.com]',
     careersEmailHref: 'mailto:careers@yourdomain.com',
     addressLines: [
@@ -59,11 +59,18 @@ export const site = {
   },
 } as const
 
+/** Main navigation, in the order of SPC's previous website. */
 export const nav = [
+  { to: '/', label: 'Home' },
+  { to: '/about', label: 'About' },
   { to: '/services', label: 'Services' },
   { to: '/projects', label: 'Projects' },
-  { to: '/process', label: 'Process' },
-  { to: '/about', label: 'About' },
   { to: '/insights', label: 'Insights' },
+  { to: '/contact', label: 'Contact' },
+] as const
+
+/** Pages outside the main navigation: linked from the mobile menu and the footer. */
+export const secondaryNav = [
+  { to: '/process', label: 'Process' },
   { to: '/careers', label: 'Careers' },
 ] as const
