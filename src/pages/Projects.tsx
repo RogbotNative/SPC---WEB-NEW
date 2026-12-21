@@ -50,7 +50,7 @@ export default function Projects() {
       />
 
       {/* ---------------- Hero + filter ---------------- */}
-      <section className={`bg-grid-dark hero-offset ${s.hero}`}>
+      <section className={`bg-navy ${s.hero}`}>
         <div className={`container ${s.heroInner}`}>
           <SectionLabel num="C" label="Projects" tone="dark" rule={false} />
           <div className={s.heroRow}>

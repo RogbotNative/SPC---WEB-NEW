@@ -12,6 +12,7 @@ export type ImageKey =
   | 'fireCeiling'
   | 'glassTowers'
   | 'hardhat'
+  | 'heroBanner'
   | 'heroTower'
   | 'highriseDusk'
   | 'hvacUnit'

@@ -124,7 +124,7 @@ export default function ServiceCategory() {
       />
 
       {/* ---------------- Hero ---------------- */}
-      <section className={`bg-grid-dark hero-offset ${s.catHero}`}>
+      <section className={`bg-navy ${s.catHero}`}>
         <div className="container">
           <div className={s.catHeroTop}>
             <SectionLabel num={category.code} label={category.title} tone="dark" rule={false} />

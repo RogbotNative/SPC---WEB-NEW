@@ -5,7 +5,7 @@ import s from './NotFound.module.css'
 
 export default function NotFound() {
   return (
-    <section className={`bg-grid-dark hero-offset ${s.page}`}>
+    <section className={`bg-navy ${s.page}`}>
       <Seo title="Page not found" description="The page you were looking for could not be found." path="/404" />
       <div className={`container ${s.inner}`}>
         <SectionLabel num="!" label="Error 404" tone="dark" rule={false} />

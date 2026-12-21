@@ -48,7 +48,7 @@ export default function Article() {
       {post && <Seo title={post.title} description={post.excerpt || post.title} path={`/insights/${post.slug}`} />}
 
       <article aria-busy={state.status === 'loading'}>
-        <header className={`section--white hero-offset ${s.hero}`}>
+        <header className={`section--white ${s.hero}`}>
           <div className={`container ${s.heroInner}`}>
             <nav aria-label="Breadcrumb" className={s.crumbs}>
               <Link to="/insights">Insights</Link>

@@ -313,7 +313,7 @@ export default function Contact() {
       />
 
       {/* ---------------- Hero + enquiry form ---------------- */}
-      <section className={`section--white hero-offset ${s.hero}`}>
+      <section className={`section--white ${s.hero}`}>
         <div className={`container ${s.heroGrid}`}>
           <div className={s.intro}>
             <SectionLabel num="D" label="Contact" rule={false} />
@@ -716,7 +716,7 @@ export default function Contact() {
                 allowFullScreen
               />
             ) : (
-              <div className={`bg-grid-dark ${s.mapCanvas}`} role="img" aria-label="Map placeholder showing the office location">
+              <div className={`bg-navy ${s.mapCanvas}`} role="img" aria-label="Map placeholder showing the office location">
                 <span className={`${s.road} ${s.roadH}`} />
                 <span className={`${s.road} ${s.roadV}`} />
                 <span className={`${s.road} ${s.roadD}`} />

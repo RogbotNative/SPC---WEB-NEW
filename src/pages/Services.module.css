@@ -168,7 +168,7 @@
   user-select: none;
 }
 
-:global(.bg-grid-dark) .ghost {
+:global(.bg-navy) .ghost {
   color: rgba(111, 179, 221, 0.24);
 }
 
@@ -199,7 +199,7 @@
   text-wrap: pretty;
 }
 
-:global(.bg-grid-dark) .headLead {
+:global(.bg-navy) .headLead {
   color: var(--on-dark);
 }
 
@@ -300,21 +300,21 @@
   color: var(--steel);
 }
 
-:global(.bg-grid-dark) .cardTitle,
-:global(.bg-grid-dark) .cardList li {
+:global(.bg-navy) .cardTitle,
+:global(.bg-navy) .cardList li {
   color: var(--white);
 }
 
-:global(.bg-grid-dark) .cardText {
+:global(.bg-navy) .cardText {
   color: var(--on-dark);
 }
 
-:global(.bg-grid-dark) .cardList,
-:global(.bg-grid-dark) .cardList li {
+:global(.bg-navy) .cardList,
+:global(.bg-navy) .cardList li {
   border-color: var(--on-dark-line);
 }
 
-:global(.bg-grid-dark) .cardNum {
+:global(.bg-navy) .cardNum {
   color: var(--steel-300);
 }
 
@@ -350,7 +350,7 @@
   transform: scale(1.03);
 }
 
-:global(.bg-grid-dark) .cardTitleLink:hover {
+:global(.bg-navy) .cardTitleLink:hover {
   color: var(--steel-300);
 }
 
@@ -754,20 +754,20 @@
   background: var(--steel);
 }
 
-:global(.bg-grid-dark) .scopeList li {
+:global(.bg-navy) .scopeList li {
   color: var(--white);
 }
 
-:global(.bg-grid-dark) .scopeIntro,
-:global(.bg-grid-dark) .scopeCount {
+:global(.bg-navy) .scopeIntro,
+:global(.bg-navy) .scopeCount {
   color: var(--on-dark);
 }
 
-:global(.bg-grid-dark) .scopeIcon {
+:global(.bg-navy) .scopeIcon {
   border-color: var(--on-dark-line);
 }
 
-:global(.bg-grid-dark) .scopeButton:hover .scopeLabel {
+:global(.bg-navy) .scopeButton:hover .scopeLabel {
   color: var(--white);
 }
 

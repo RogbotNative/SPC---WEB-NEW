@@ -80,87 +80,27 @@ export default function Home() {
       />
 
       {/* ---------------- Hero ---------------- */}
-      <section className={`bg-grid-dark hero-offset ${s.hero}`}>
+      <section className={s.hero}>
+        <img src={img.heroBanner} alt="" className={s.heroImage} width={1280} height={720} fetchPriority="high" />
         <div className={`container ${s.heroInner}`}>
-          <div className={s.heroGrid}>
-            <div className={s.heroText}>
-              <SectionLabel num="A" label={serviceCategories.map((c) => c.title).join(' · ')} tone="dark" rule={false} />
-              <h1 className={`display-xl ${s.heroTitle}`}>
-                <span>Engineered</span>
-                <span className="accent">to simplify.</span>
-              </h1>
-              <p className={`lead ${s.heroLead}`}>
-                Structural and MEP engineering for residential, commercial and institutional buildings — designed
-                together, coordinated before the pour, and supervised on site until handover.
-              </p>
-              <div className={s.heroActions}>
-                <ButtonLink to="/contact" arrow>
-                  Start a project
-                </ButtonLink>
-                <ButtonLink to="/projects" variant="outline-light">
-                  See our work
-                </ButtonLink>
-              </div>
-            </div>
-            <Figure
-              src={img.heroTower}
-              alt="Tower under construction with a crane against a clear sky"
-              caption={`Fig. 01 — [Project name], ${site.contact.city}`}
-              gridlines={3}
-              bubbles={['1', '2', '3']}
-              dimension
-              objectPosition="center 30%"
-              priority
-              className={s.heroFigure}
-            />
-          </div>
-
-          <dl className={s.stats}>
-            {site.stats.map((stat) => (
-              <div key={stat.label} className={s.stat}>
-                <dt className={s.statLabel}>{stat.label}</dt>
-                <dd className={s.statValue}>{stat.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* ---------------- 01 Practice ---------------- */}
-      <section className="section section--paper">
-        <div className="container stack">
-          <SectionLabel num="01" label="Practice" />
-          <div className={s.practice}>
-            <h2 className={`h2 ${s.practiceTitle}`} data-reveal>
-              One consultant for the frame — and everything that runs through it.
-            </h2>
-            <div className={s.practiceBody} data-reveal style={delay(120)}>
-              <p className={`lead ${s.practiceLead}`}>
-                Most site problems start when structure and building services are designed by different teams on
-                different timelines. At SP Consulting Services, structural and MEP engineers work from one set of
-                assumptions — so beam depths, shaft sizes and sleeve positions are settled on paper, not argued
-                about on site.
-              </p>
-              <ol className={s.numbered}>
-                <li>
-                  <span>01</span>One point of responsibility for structure and services
-                </li>
-                <li>
-                  <span>02</span>Drawings detailed for how they will actually be built
-                </li>
-                <li>
-                  <span>03</span>Engineers on site at every critical stage
-                </li>
-              </ol>
-            </div>
+          <h1 className={s.heroTitle}>Engineered To Simplify</h1>
+          <p className={s.heroText}>
+            SP Consulting Services provides engineering design, building audits, and construction services. Our hands-on
+            team develops practical solutions for the changing needs of the construction industry.
+          </p>
+          <div className={s.heroActions}>
+            <ButtonLink to="/about">Read More</ButtonLink>
+            <ButtonLink to="/contact" variant="outline-light" className={s.heroSecondary}>
+              Contact Us
+            </ButtonLink>
           </div>
         </div>
       </section>
 
-      {/* ---------------- 02 Services ---------------- */}
+      {/* ---------------- 01 Services ---------------- */}
       <section className="section section--white">
         <div className="container stack">
-          <SectionLabel num="02" label="Our services" />
+          <SectionLabel num="01" label="Our services" />
           <div className={s.headRow}>
             <h2 className="h2">
               Explore our range
@@ -196,8 +136,47 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ---------------- 02 Practice ---------------- */}
+      <section className="section section--paper">
+        <div className="container stack">
+          <SectionLabel num="02" label="Practice" />
+          <div className={s.practice}>
+            <h2 className={`h2 ${s.practiceTitle}`} data-reveal>
+              One consultant for the frame — and everything that runs through it.
+            </h2>
+            <div className={s.practiceBody} data-reveal style={delay(120)}>
+              <p className={`lead ${s.practiceLead}`}>
+                Most site problems start when structure and building services are designed by different teams on
+                different timelines. At SP Consulting Services, structural and MEP engineers work from one set of
+                assumptions — so beam depths, shaft sizes and sleeve positions are settled on paper, not argued
+                about on site.
+              </p>
+              <ol className={s.numbered}>
+                <li>
+                  <span>01</span>One point of responsibility for structure and services
+                </li>
+                <li>
+                  <span>02</span>Drawings detailed for how they will actually be built
+                </li>
+                <li>
+                  <span>03</span>Engineers on site at every critical stage
+                </li>
+              </ol>
+            </div>
+          </div>
+          <dl className={s.stats}>
+            {site.stats.map((stat) => (
+              <div key={stat.label} className={s.stat}>
+                <dt className={s.statLabel}>{stat.label}</dt>
+                <dd className={s.statValue}>{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
       {/* ---------------- 03 Coordination ---------------- */}
-      <section className="section bg-grid-dark">
+      <section className="section bg-navy">
         <div className={`container ${s.coord}`}>
           <Figure
             src={img.officeServices}

@@ -1,4 +1,5 @@
-import type { CSSProperties } from 'react'
+import { useId, useRef, useState } from 'react'
+import type { CSSProperties, KeyboardEvent } from 'react'
 import { ButtonLink } from '../components/ui/Button'
 import { Figure } from '../components/ui/Figure'
 import { Placeholder } from '../components/ui/Placeholder'
@@ -19,6 +20,70 @@ const rows = [
   { label: 'B', top: '66.667%' },
 ]
 
+/** One tab per team member, opening their profile below. Arrow keys, Home and End move between tabs. */
+function TeamTabs() {
+  const [active, setActive] = useState(0)
+  const tabs = useRef<(HTMLButtonElement | null)[]>([])
+  const id = useId()
+  const last = page.team.length - 1
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    let next: number
+    if (e.key === 'ArrowRight') next = active === last ? 0 : active + 1
+    else if (e.key === 'ArrowLeft') next = active === 0 ? last : active - 1
+    else if (e.key === 'Home') next = 0
+    else if (e.key === 'End') next = last
+    else return
+    e.preventDefault()
+    setActive(next)
+    tabs.current[next]?.focus()
+  }
+
+  return (
+    <div>
+      <div role="tablist" aria-labelledby="team-title" className={s.tabs} onKeyDown={onKeyDown}>
+        {page.team.map((m, i) => (
+          <button
+            key={i}
+            ref={(el) => {
+              tabs.current[i] = el
+            }}
+            type="button"
+            role="tab"
+            id={`${id}-tab-${i}`}
+            aria-controls={`${id}-panel-${i}`}
+            aria-selected={i === active}
+            tabIndex={i === active ? 0 : -1}
+            className={s.tab}
+            onClick={() => setActive(i)}
+          >
+            <span className={s.tabName}>{m.name}</span>
+            <span>{m.role}</span>
+          </button>
+        ))}
+      </div>
+      {page.team.map((m, i) => (
+        <div
+          key={i}
+          role="tabpanel"
+          id={`${id}-panel-${i}`}
+          aria-labelledby={`${id}-tab-${i}`}
+          tabIndex={0}
+          hidden={i !== active}
+          className={s.profile}
+        >
+          <div className={s.profileText}>
+            <h3 className="h3">{m.name}</h3>
+            <p className={s.profileRole}>{m.role}</p>
+            {m.bio && <p className={s.profileBio}>{m.bio}</p>}
+          </div>
+          {m.photo && <img src={m.photo} alt={`Portrait of ${m.name}`} className={s.portrait} loading="lazy" decoding="async" />}
+        </div>
+      ))}
+    </div>
+  )
+}
+
 export default function About() {
   const total = String(page.principles.length).padStart(2, '0')
 
@@ -31,7 +96,7 @@ export default function About() {
       />
 
       {/* ---------------- Hero ---------------- */}
-      <section className={`bg-grid-dark hero-offset ${s.hero}`}>
+      <section className={`bg-navy ${s.hero}`}>
         <div className={`container ${s.heroInner}`}>
           <div className={s.heroText}>
             <SectionLabel num="A" label="About the practice" tone="dark" rule={false} />
@@ -139,37 +204,25 @@ export default function About() {
         </div>
       </section>
 
-      {/* ---------------- 03 Leadership ---------------- */}
-      <section className="section section--paper">
-        <div className="container stack">
-          <SectionLabel num="03" label="Leadership" />
-          <div className={s.headRow}>
-            <h2 className="h2">{page.leadershipTitle}</h2>
-            <ButtonLink to="/careers" variant="text" arrow>
-              Join the team
-            </ButtonLink>
+      {/* ---------------- Our team ---------------- */}
+      {page.team.length > 0 && (
+        <section className="section section--paper" aria-labelledby="team-title">
+          <div className={`container ${s.team}`}>
+            <div className={s.teamHead}>
+              <h2 className="h2" id="team-title">
+                {page.teamTitle}
+              </h2>
+              {page.teamSubtitle && <p>{page.teamSubtitle}</p>}
+            </div>
+            <TeamTabs />
           </div>
-          <ul className={s.leaders}>
-            {page.leaders.map((l, i) => (
-              <li key={i} className={s.leader} data-reveal style={delay((i % 4) * 90)}>
-                {l.photo ? (
-                  <img src={l.photo} alt={`Portrait of ${l.name}`} className={s.portrait} loading="lazy" decoding="async" />
-                ) : (
-                  <Placeholder label="[Portrait]" className={s.portrait} />
-                )}
-                <h3 className={s.leaderName}>{l.name}</h3>
-                <p className={s.leaderRole}>{l.role}</p>
-                <p className={s.leaderBio}>{l.bio}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* ---------------- 04 Credentials ---------------- */}
-      <section className={`section bg-grid-dark ${s.credentials}`}>
+      {/* ---------------- 03 Credentials ---------------- */}
+      <section className={`section bg-navy ${s.credentials}`}>
         <div className="container stack">
-          <SectionLabel num="04" label="Credentials" tone="dark" />
+          <SectionLabel num="03" label="Credentials" tone="dark" />
           <h2 className="h2">{page.credentialsTitle}</h2>
           <div className={s.credGrid}>
             <div className={`${s.credCol} ${s.credCodes}`} data-reveal>
@@ -239,10 +292,10 @@ export default function About() {
         />
       </div>
 
-      {/* ---------------- 05 Next step ---------------- */}
+      {/* ---------------- 04 Next step ---------------- */}
       <section className="section section--white">
         <div className={`container ${s.cta}`}>
-          <SectionLabel num="05" label="Next step" />
+          <SectionLabel num="04" label="Next step" />
           <h2 className={s.ctaTitle} data-reveal>
             {page.ctaTitle} {page.ctaAccent && <span>{page.ctaAccent}</span>}
           </h2>
