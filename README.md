@@ -44,7 +44,7 @@ npm run dev       # dev server at http://localhost:5173
 | `/projects` | Project index with sector filter (`?sector=residential`) |
 | `/projects/:slug` | Case study template (`/projects/project-01` … `project-09`) |
 | `/process` | Five-stage process |
-| `/about` | Practice, principles, team, credentials |
+| `/about` | Practice, team, principles, credentials |
 | `/insights` | Articles with topic filter (`?topic=mep`) and newsletter sign-up |
 | `/careers` | Open roles with discipline filter, hiring process |
 | `/contact` | Enquiry form with validation and attachments, office map |
@@ -64,7 +64,7 @@ Most content lives in data files, so you rarely need to touch page code. The Ser
 | Process stages | `src/data/process.ts` |
 | Placeholder articles, Insights page wording | `src/data/insights.ts`. Set `to` on an article to turn its card into a link. |
 | Job openings, hiring steps | `src/data/careers.ts` |
-| About page (story, principles, team, design codes, software, memberships) | `src/data/about.ts` |
+| About page (story, team, principles, design codes, software, memberships) | `src/data/about.ts` |
 | Photos | `src/assets/images/` registered in `src/assets/index.ts` |
 | Logo files | `src/assets/brand/`, plus `public/favicon.svg`, `public/apple-touch-icon.png` and `public/og-image.png` |
 

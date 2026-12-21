@@ -102,11 +102,11 @@ export interface AboutContent {
   calloutLabel: string
   calloutText: string
   story: string[]
-  principlesTitle: string
-  principles: { title: string; text: string }[]
   teamTitle: string
   teamSubtitle: string
   team: { name: string; role: string; bio: string; photo: string }[]
+  principlesTitle: string
+  principles: { title: string; text: string }[]
   credentialsTitle: string
   codesMeta: string
   codes: string[]
@@ -393,16 +393,6 @@ const aboutSchema: PageSchema = {
       ],
     },
     {
-      title: 'Principles',
-      fields: [
-        text('principlesTitle', 'Section title', 80),
-        list('principles', 'Principles', 'Principle', 'title', 8, [
-          text('title', 'Title', 80, { required: true }),
-          area('text', 'Text', 400),
-        ]),
-      ],
-    },
-    {
       title: 'Our team',
       intro: 'Each person has a tab; the first one is open when the page loads.',
       // New keys, not the former “leadershipTitle” and “leaders”: an About page saved before this section
@@ -416,6 +406,16 @@ const aboutSchema: PageSchema = {
           area('bio', 'About this person', 1200, { hint: 'Optional. Use only text this person has approved.' }),
           photo('photo', 'Portrait', { optional: true, hint: 'Optional. Use only a confirmed photo of this person. Upright photos crop best.' }),
         ], { subtitleKey: 'role' }),
+      ],
+    },
+    {
+      title: 'Principles',
+      fields: [
+        text('principlesTitle', 'Section title', 80),
+        list('principles', 'Principles', 'Principle', 'title', 8, [
+          text('title', 'Title', 80, { required: true }),
+          area('text', 'Text', 400),
+        ]),
       ],
     },
     {
@@ -627,7 +627,7 @@ export const pages: { id: PageId; title: string; path: string; intro: string }[]
     intro:
       'The service categories and every service in them, plus the rest of the Services page. Add a service with “Add service” under its category.',
   },
-  { id: 'about', title: 'About', path: '/about', intro: 'The story, principles, team and credentials on the About page.' },
+  { id: 'about', title: 'About', path: '/about', intro: 'The story, team, principles and credentials on the About page.' },
   {
     id: 'projects',
     title: 'Projects',

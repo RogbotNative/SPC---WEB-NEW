@@ -21,12 +21,22 @@ export const defaultAboutContent: AboutContent = {
   heroImageAlt: 'Bare reinforced concrete frame of a building under construction',
   heroCaption: 'Fig. 01 — RCC frame, [Project name]',
 
-  storyTitle: 'The drawing should make the site easier.',
+  storyTitle: 'One team, from design to site.',
   calloutLabel: 'Independent consultant',
   calloutText: 'We design and supervise. We do not build — so on site, our only interest is that the work matches the drawings.',
   story: [
     'SP Consulting Services was set up in [YEAR] by [Founder name] to fix a familiar problem: structure, building services and site supervision handled by three different firms, each working from its own assumptions — and the site left to reconcile them.',
     'We bring all three under one accountable consultant. The engineers who size the frame also route the services through it, and the same team checks the work on site — so questions are answered by people who know why the drawing says what it says.',
+  ],
+
+  /* Names, roles and order confirmed by SPC. Add a bio or portrait only once SPC has approved it. */
+  teamTitle: 'OUR TEAM',
+  teamSubtitle: '(Key Associates in structure assessment)',
+  team: [
+    { name: 'Prakash NS', role: 'Business Associate', bio: '', photo: '' },
+    { name: 'Jagadeesh', role: 'Technical Associate', bio: '', photo: '' },
+    { name: 'Kamaladinni', role: 'Senior Associate / Advisor', bio: '', photo: '' },
+    { name: 'Subhash Kale', role: 'Construction Associate', bio: '', photo: '' },
   ],
 
   principlesTitle: 'How we work',
@@ -47,16 +57,6 @@ export const defaultAboutContent: AboutContent = {
       title: 'Codes are the floor',
       text: 'IS codes are the minimum we design to, not the target. Every design basis report states its assumptions, so nothing is hidden.',
     },
-  ],
-
-  /* Names, roles and order confirmed by SPC. Add a bio or portrait only once SPC has approved it. */
-  teamTitle: 'OUR TEAM',
-  teamSubtitle: '(Key Associates in structure assessment)',
-  team: [
-    { name: 'Prakash NS', role: 'Business Associate', bio: '', photo: '' },
-    { name: 'Jagadeesh', role: 'Technical Associate', bio: '', photo: '' },
-    { name: 'Kamaladinni', role: 'Senior Associate / Advisor', bio: '', photo: '' },
-    { name: 'Subhash Kale', role: 'Construction Associate', bio: '', photo: '' },
   ],
 
   credentialsTitle: 'The standards behind every sheet.',

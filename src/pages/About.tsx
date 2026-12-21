@@ -177,8 +177,23 @@ export default function About() {
         </div>
       </section>
 
+      {/* ---------------- Our team ---------------- */}
+      {page.team.length > 0 && (
+        <section className="section section--white" aria-labelledby="team-title">
+          <div className={`container ${s.team}`}>
+            <div className={s.teamHead}>
+              <h2 className="h2" id="team-title">
+                {page.teamTitle}
+              </h2>
+              {page.teamSubtitle && <p>{page.teamSubtitle}</p>}
+            </div>
+            <TeamTabs />
+          </div>
+        </section>
+      )}
+
       {/* ---------------- 02 Principles ---------------- */}
-      <section className="section section--white">
+      <section className="section section--paper">
         <div className="container stack">
           <SectionLabel num="02" label="Principles" />
           <div className={s.headRow}>
@@ -203,21 +218,6 @@ export default function About() {
           </ol>
         </div>
       </section>
-
-      {/* ---------------- Our team ---------------- */}
-      {page.team.length > 0 && (
-        <section className="section section--paper" aria-labelledby="team-title">
-          <div className={`container ${s.team}`}>
-            <div className={s.teamHead}>
-              <h2 className="h2" id="team-title">
-                {page.teamTitle}
-              </h2>
-              {page.teamSubtitle && <p>{page.teamSubtitle}</p>}
-            </div>
-            <TeamTabs />
-          </div>
-        </section>
-      )}
 
       {/* ---------------- 03 Credentials ---------------- */}
       <section className={`section bg-navy ${s.credentials}`}>
